@@ -132,7 +132,6 @@
     .sector-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:6px 14px;font:500 11px "DM Mono";text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:.15s}
     .sector-btn.active,.sector-btn:hover{border-color:var(--blue);color:var(--blue);background:#4d91ff16}
 
-    /* Pill Filter Bar & Mobile Market Cards (Screenshot Layout) */
     .bp-filter-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
     .bp-filter-pills::-webkit-scrollbar{display:none}
     .bp-pill-btn{flex-shrink:0;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
@@ -262,12 +261,13 @@
         <a class="nav-link-bp" href="#tools">Tools</a>
         <a class="nav-link-bp" href="#partners">Tech Partners</a>
         <a class="nav-link-bp" href="#membership">Membership</a>
-        <a class="nav-link-bp" href="#studio">Studio</a>
+        <a class="nav-link-bp" href="#studio" onclick="openStudioAccount('lessons')">Studio</a>
       </div>
       <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-ghost py-2 px-3 small d-none d-md-inline-flex" id="studioHeaderBadgeBtn" onclick="openStudioAccount('lessons')" hidden></button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" title="Toggle light/dark theme"><span class="fw-bold" style="font-size:15px;line-height:1">◑</span></button>
         <button type="button" class="btn-ghost d-none d-sm-inline-flex" id="navAccountBtn" onclick="openProfileSettings()"><i class="bi bi-person me-1"></i>Sign in</button>
-        <a class="btn-primary-bp d-none d-md-inline-flex" href="#studio"><i class="bi bi-mortarboard-fill me-1"></i>Studio</a>
+        <a class="btn-primary-bp d-none d-md-inline-flex" href="#studio" onclick="openStudioAccount('lessons')"><i class="bi bi-mortarboard-fill me-1"></i>Studio</a>
         <button type="button" class="top-avatar-btn" id="topProfileAvatarBtn" onclick="openProfileSettings()" aria-label="Open profile settings" title="Profile & Background Settings">
           <span id="topAvatarContent" class="small fw-bold mono">BP</span>
         </button>
@@ -282,18 +282,18 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column gap-2">
-      <button type="button" class="btn-ghost text-start py-3" onclick="navigateFromMenu(null, true)"><i class="bi bi-person-circle me-2 text-blue"></i>Profile & Background Settings</button>
+      <button type="button" class="btn-ghost text-start py-3" onclick="navigateFromMenu(null, true)"><i class="bi bi-person-circle me-2 text-blue"></i>Profile &amp; Background Settings</button>
       <a class="btn-ghost text-start py-3" href="#markets" onclick="navigateFromMenu(event, false, '#markets')">Markets</a>
-      <a class="btn-ghost text-start py-3" href="#academy" onclick="navigateFromMenu(event, false, '#academy')">Academy & Videos</a>
+      <a class="btn-ghost text-start py-3" href="#academy" onclick="navigateFromMenu(event, false, '#academy')">Academy &amp; Videos</a>
       <a class="btn-ghost text-start py-3" href="#research" onclick="navigateFromMenu(event, false, '#research')">Research</a>
       <a class="btn-ghost text-start py-3" href="#tools" onclick="navigateFromMenu(event, false, '#tools')">Tools</a>
       <a class="btn-ghost text-start py-3" href="#partners" onclick="navigateFromMenu(event, false, '#partners')">Tech Partners</a>
       <a class="btn-ghost text-start py-3" href="#membership" onclick="navigateFromMenu(event, false, '#membership')">Membership</a>
-      <a class="btn-primary-bp text-center py-3 mt-1" href="#studio" onclick="navigateFromMenu(event, false, '#studio')">Learning Studio</a>
+      <a class="btn-primary-bp text-center py-3 mt-1" href="#studio" onclick="navigateFromMenu(event, false, '#studio', 'lessons')">Learning Studio</a>
     </div>
   </div>
 
-  <!-- TICKER WITH MOVABLE + CLICKABLE "LIVE ALL SECTORS" -->
+  <!-- TICKER -->
   <div class="ticker" id="tickerBar">
     <div class="container">
       <div class="ticker-inner" id="ticker"></div>
@@ -305,14 +305,14 @@
       <div class="container">
         <div class="row align-items-center g-5">
           <div class="col-lg-7">
-            <div class="eyebrow mb-3"><span class="badge rounded-pill text-bg-success">Live Updating</span> Metals, Commodities, Crypto, Indices, Energies & Exotics</div>
+            <div class="eyebrow mb-3"><span class="badge rounded-pill text-bg-success">Live Updating</span> Metals, Commodities, Crypto, Indices, Energies &amp; Exotics</div>
             <h1 class="display fw-bold mb-4">Clarity in markets.<br><span class="gradient-text">Confidence in learning.</span></h1>
-            <p class="hero-copy mb-4">Every sector updates continuously—tap any market card or row to open live line or candlestick graphics, and build your Learning Studio with custom lessons, watchlists, trade journals, and self-custody security checklists.</p>
+            <p class="hero-copy mb-4">Every sector updates continuously—tap any market snapshot like BTC/USD to watch moving line or candlestick price action and read clear market explanations, while keeping all studio tools under one Studio hub.</p>
             <div class="d-flex flex-wrap gap-2">
               <a href="#markets" class="btn-primary-bp">Inspect All Sectors <i class="bi bi-arrow-right ms-1"></i></a>
-              <a href="#studio" class="btn-ghost"><i class="bi bi-mortarboard me-1"></i>Open Learning Studio</a>
+              <a href="#studio" class="btn-ghost" onclick="openStudioAccount('lessons')"><i class="bi bi-mortarboard me-1"></i>Open Learning Studio</a>
               <a href="#partners" class="btn-ghost"><i class="bi bi-laptop me-1"></i>Tech Partners</a>
-              <a href="#academy" class="btn-ghost">Academy & Videos</a>
+              <a href="#academy" class="btn-ghost">Academy &amp; Videos</a>
               <a href="#membership" class="btn-ghost">Membership</a>
             </div>
           </div>
@@ -334,14 +334,14 @@
       </div>
     </section>
 
-    <!-- MULTI-SECTOR MARKET MONITOR + MOBILE MARKET CARDS + LINE/CANDLESTICK CHART -->
+    <!-- MULTI-SECTOR MARKET MONITOR + MARKET CARDS + LINE/CANDLESTICK CHART -->
     <section class="section" id="markets">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
           <div>
             <div class="eyebrow">BlockPulse Markets · Live Feed</div>
-            <h2 class="display fw-bold mt-2">Price position bars, live charts <span class="text-blue">& auto specs.</span></h2>
-            <p class="muted mb-0">Filter by <strong>All</strong>, <strong>Crypto</strong>, <strong>Metals</strong>, or <strong>Forex</strong> (plus extra sectors)—every card tracks live range position, timeframe series, and expandable market specs.</p>
+            <h2 class="display fw-bold mt-2">Price position bars, live charts <span class="text-blue">&amp; market guides.</span></h2>
+            <p class="muted mb-0">Filter by <strong>All</strong>, <strong>Crypto</strong>, <strong>Metals</strong>, or <strong>Forex</strong> (plus extra sectors)—tap any snapshot like BTC/USD to watch moving prices in Line or Candle mode and read what moves that asset.</p>
           </div>
           <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="tag" style="color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 40%,var(--line))" id="liveStreamSummary">Live API + Tick Stream</span>
@@ -355,7 +355,6 @@
           <button type="button" class="btn-ghost py-1 px-2 small" onclick="tickAllMarkets()">Simulate tick</button>
         </div>
 
-        <!-- Primary Pill Filter Bar (All, Crypto, Metals, Forex + More Sectors) -->
         <div class="bp-filter-pills" role="tablist" aria-label="Primary market filters">
           <button type="button" class="bp-pill-btn active" data-bp-filter="all" onclick="setMarketFilter('all')">All</button>
           <button type="button" class="bp-pill-btn" data-bp-filter="crypto" onclick="setMarketFilter('crypto')">Crypto</button>
@@ -366,10 +365,8 @@
           <button type="button" class="bp-pill-btn" data-bp-filter="commodities" onclick="setMarketFilter('commodities')">Commodities</button>
         </div>
 
-        <!-- Live Market Cards Grid -->
         <div class="bp-card-grid mb-4" id="marketCardsGrid"></div>
 
-        <!-- Compact Sector Table & Deep Line/Candlestick Workbench -->
         <div class="sector-tabs" role="tablist" aria-label="Market sectors">
           <button type="button" class="sector-btn active" data-sector="all" onclick="filterSector('all')">All Sectors</button>
           <button type="button" class="sector-btn" data-sector="metals" onclick="filterSector('metals')">Metals</button>
@@ -382,7 +379,7 @@
 
         <div class="surface overflow-hidden mb-4">
           <div class="market-row head">
-            <span>Instrument & Sector</span>
+            <span>Instrument &amp; Sector</span>
             <span>Live Price</span>
             <span>24h Change</span>
             <span class="hide-mobile">7d Change</span>
@@ -395,9 +392,9 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
             <div>
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h4 class="fw-bold mb-0" id="detailCoinTitle">Gold (XAU/USD)</h4>
-                <span class="tag" id="detailSectorTag">METALS</span>
-                <span class="pill down" id="detailWindowDelta">-1.92% (7D)</span>
+                <h4 class="fw-bold mb-0" id="detailCoinTitle">Bitcoin (BTC/USD)</h4>
+                <span class="tag" id="detailSectorTag">CRYPTO</span>
+                <span class="pill down" id="detailWindowDelta">-14.80% (7D)</span>
                 <button type="button" class="btn-ghost py-1 px-2 small" id="pinToStudioBtn" onclick="togglePinSelectedAsset()"><i class="bi bi-pin-angle me-1 text-blue"></i>Pin to Studio</button>
                 <button type="button" class="btn-primary-bp py-1 px-2 small" onclick="selectInstrument(selectedItemId, true)"><i class="bi bi-arrows-fullscreen me-1"></i>Expand Chart</button>
               </div>
@@ -420,7 +417,7 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-7">
               <div class="trend-stage" id="trendStage" style="touch-action:pan-y">
-                <div class="trend-tooltip" id="trendTooltip">Touch or hover chart to inspect price or candle OHLC</div>
+                <div class="trend-tooltip" id="trendTooltip">Touch or hover chart to inspect moving price or candle OHLC</div>
                 <svg id="coinTrendChart" viewBox="0 0 600 220" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -442,7 +439,7 @@
               </div>
               <div class="d-flex justify-content-between small muted mono mt-2">
                 <span>Low: <strong id="detailRangeLow" class="text-body">$—</strong></span>
-                <span>Current: <strong id="detailRangeNow" class="text-blue">$—</strong></span>
+                <span>Live: <strong id="detailRangeNow" class="text-blue">$—</strong></span>
                 <span>High: <strong id="detailRangeHigh" class="text-body">$—</strong></span>
               </div>
             </div>
@@ -452,14 +449,15 @@
                 <div>
                   <div class="d-flex align-items-center gap-2 mb-2">
                     <i class="bi bi-chat-square-quote-fill text-blue"></i>
-                    <strong class="small text-uppercase mono" style="letter-spacing:.08em">Market Commentary</strong>
+                    <strong class="small text-uppercase mono" style="letter-spacing:.08em">Market Explanation &amp; Drivers</strong>
                   </div>
                   <p class="small fw-semibold mb-2" id="coinCommentaryHeadline">Loading market commentary…</p>
-                  <p class="small muted mb-3" id="coinCommentaryBody">Select any instrument across Metals, Commodities, Crypto, Indices, Energies, or Exotics to read live price context.</p>
+                  <p class="small muted mb-2" id="coinCommentaryBody">Select any instrument to read live price context.</p>
+                  <div class="small muted mb-3" id="coinMarketDrivers"></div>
                 </div>
                 <div class="d-flex flex-wrap gap-2 pt-2 border-top" style="border-color:var(--line)!important">
                   <a href="#tools" class="btn-ghost small"><i class="bi bi-sliders me-1"></i>Position Calculator</a>
-                  <a href="#studio" class="btn-ghost small" onclick="switchStudioTab('watchlist')"><i class="bi bi-star me-1"></i>Studio Watchlist</a>
+                  <a href="#studio" class="btn-ghost small" onclick="openStudioAccount('watchlist')"><i class="bi bi-star me-1"></i>Studio Watchlist</a>
                 </div>
               </div>
             </div>
@@ -471,13 +469,13 @@
     <section class="section section-sm" id="research" style="background:var(--panel);border-block:1px solid var(--line)">
       <div class="container">
         <div class="row align-items-end mb-4">
-          <div class="col-lg-8"><div class="eyebrow">Research desk</div><h2 class="display fw-bold mt-2">Signal over <span class="text-blue">noise.</span></h2><p class="muted mb-0">Briefs published from your Learning Studio and Research Desk.</p></div>
-          <div class="col-lg-4 text-lg-end mt-3 mt-lg-0"><a href="#studio" class="btn-ghost small" onclick="switchStudioTab('brief')"><i class="bi bi-plus-lg me-1"></i>Publish brief</a></div>
+          <div class="col-lg-8"><div class="eyebrow">Research desk</div><h2 class="display fw-bold mt-2">Signal over <span class="text-blue">noise.</span></h2><p class="muted mb-0">Briefs published from your Studio Research Desk.</p></div>
+          <div class="col-lg-4 text-lg-end mt-3 mt-lg-0"><a href="#studio" class="btn-ghost small" onclick="openStudioAccount('brief')"><i class="bi bi-plus-lg me-1"></i>Publish brief in Studio</a></div>
         </div>
         <div class="row g-3" id="researchCards">
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">FOREX & MACRO</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Central bank rates, pips & FX sessions</h5><p class="muted small">How interest rate expectations, London/New York overlap volume, and spreads shape currency pairs.</p><span class="small text-blue">6 min read · Beginner</span></article></div>
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">CRYPTO & CUSTODY</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Spot vs leverage & self-custody rules</h5><p class="muted small">Why spot ownership, liquidity awareness, and offline seed backups protect capital over long cycles.</p><span class="small text-blue">7 min read · All levels</span></article></div>
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">RISK DISCIPLINE</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Position sizing & stop-loss math</h5><p class="muted small">How risking a fixed small percentage per setup keeps drawdowns manageable across losing streaks.</p><span class="small text-blue">5 min read · Beginner</span></article></div>
+          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">FOREX &amp; MACRO</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Central bank rates, pips &amp; FX sessions</h5><p class="muted small">How interest rate expectations, London/New York overlap volume, and spreads shape currency pairs.</p><span class="small text-blue">6 min read · Beginner</span></article></div>
+          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">CRYPTO &amp; CUSTODY</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Spot vs leverage &amp; self-custody rules</h5><p class="muted small">Why spot ownership, liquidity awareness, and offline seed backups protect capital over long cycles.</p><span class="small text-blue">7 min read · All levels</span></article></div>
+          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">RISK DISCIPLINE</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Position sizing &amp; stop-loss math</h5><p class="muted small">How risking a fixed small percentage per setup keeps drawdowns manageable across losing streaks.</p><span class="small text-blue">5 min read · Beginner</span></article></div>
         </div>
       </div>
     </section>
@@ -485,60 +483,49 @@
     <section class="section" id="academy">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-          <div><div class="eyebrow">BlockPulse Academy & Videos</div><h2 class="display fw-bold mt-2">Learn with courses, <span class="text-blue">studio lessons & videos.</span></h2><p class="muted mb-0">Open any track to read clear Forex & Crypto lessons, study custom lessons in your Learning Studio, and watch video explainers.</p></div>
-          <span class="tag" id="academyProgressBadge">0 / 3 TRACKS STARTED</span>
+          <div><div class="eyebrow">BlockPulse Academy &amp; Videos</div><h2 class="display fw-bold mt-2">Learn with courses <span class="text-blue">&amp; video explainers.</span></h2><p class="muted mb-0">Open any track to read clear Forex, Crypto &amp; Execution lessons, or manage your custom Studio lessons inside Learning Studio.</p></div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="tag" id="academyProgressBadge">0 / 3 TRACKS STARTED</span>
+            <a href="#studio" class="btn-ghost small" onclick="openStudioAccount('lessons')"><i class="bi bi-mortarboard me-1 text-blue"></i>My Studio Lessons</a>
+          </div>
         </div>
 
-        <div class="row g-3 mb-4" id="academyGrid">
+        <div class="row g-3 mb-5" id="academyGrid">
           <div class="col-md-4">
             <article class="card-bp">
               <div class="lesson-thumb mb-3"><i class="bi bi-currency-exchange"></i></div>
               <div class="d-flex justify-content-between"><span class="tag">FOREX TRACK</span><small class="muted">4 core lessons</small></div>
               <h5 class="fw-bold mt-3">Forex Trading Mastery</h5>
-              <p class="muted small">Pips, spreads, leverage, London & NY sessions, central bank interest rates, and clean chart structure.</p>
+              <p class="muted small">Pips, spreads, leverage, London &amp; NY sessions, central bank interest rates, and clean chart structure.</p>
               <div class="progress mb-3"><div class="progress-bar" id="prog-foundations" style="width:0%"></div></div>
-              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('foundations')"><i class="bi bi-book-open me-1 text-blue"></i>Open Forex Lessons & Advance</button>
+              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('foundations')"><i class="bi bi-book-open me-1 text-blue"></i>Open Forex Lessons &amp; Advance</button>
             </article>
           </div>
           <div class="col-md-4">
             <article class="card-bp">
               <div class="lesson-thumb mb-3" style="background:linear-gradient(135deg,#153b46,#0c1729);color:#6ee7d2"><i class="bi bi-currency-bitcoin"></i></div>
               <div class="d-flex justify-content-between"><span class="tag">CRYPTO TRACK</span><small class="muted">4 core lessons</small></div>
-              <h5 class="fw-bold mt-3">Crypto & Self-Custody</h5>
-              <p class="muted small">BTC & altcoin cycles, spot vs futures/liquidation risk, liquidity & slippage, and hardware wallet security.</p>
+              <h5 class="fw-bold mt-3">Crypto &amp; Self-Custody</h5>
+              <p class="muted small">BTC &amp; altcoin cycles, spot vs futures/liquidation risk, liquidity &amp; slippage, and hardware wallet security.</p>
               <div class="progress mb-3"><div class="progress-bar" id="prog-risk" style="width:0%"></div></div>
-              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('risk')"><i class="bi bi-book-open me-1 text-blue"></i>Open Crypto Lessons & Advance</button>
+              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('risk')"><i class="bi bi-book-open me-1 text-blue"></i>Open Crypto Lessons &amp; Advance</button>
             </article>
           </div>
           <div class="col-md-4">
             <article class="card-bp">
               <div class="lesson-thumb mb-3" style="background:linear-gradient(135deg,#42345e,#0c1729);color:#c5a5ff"><i class="bi bi-graph-up-arrow"></i></div>
-              <div class="d-flex justify-content-between"><span class="tag">EXECUTION & RISK</span><small class="muted">4 core lessons</small></div>
-              <h5 class="fw-bold mt-3">Charts, Risk Math & Psychology</h5>
+              <div class="d-flex justify-content-between"><span class="tag">EXECUTION &amp; RISK</span><small class="muted">4 core lessons</small></div>
+              <h5 class="fw-bold mt-3">Charts, Risk Math &amp; Psychology</h5>
               <p class="muted small">Candlesticks, support/resistance, 1–2% position sizing math, and avoiding FOMO or revenge trades.</p>
               <div class="progress mb-3"><div class="progress-bar" id="prog-macro" style="width:0%"></div></div>
-              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('macro')"><i class="bi bi-book-open me-1 text-blue"></i>Open Execution Lessons & Advance</button>
+              <button type="button" class="btn-ghost w-100" onclick="openTrackReader('macro')"><i class="bi bi-book-open me-1 text-blue"></i>Open Execution Lessons &amp; Advance</button>
             </article>
           </div>
         </div>
 
-        <div class="surface p-4 mb-5" id="studioLessonsShowcase">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div>
-              <span class="tag"><i class="bi bi-mortarboard me-1"></i>LEARNING STUDIO CURRICULUM</span>
-              <h5 class="fw-bold mt-2 mb-0" id="showcaseStudioTitle">Forex & Crypto Studio Lessons</h5>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="tag" id="studioLessonsCompletedBadge">0 COMPLETED</span>
-              <a href="#studio" class="btn-ghost small" onclick="switchStudioTab('curriculum')"><i class="bi bi-plus-lg me-1"></i>Add Lesson</a>
-            </div>
-          </div>
-          <div class="row g-3" id="studioLessonsList"></div>
-        </div>
-
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <h4 class="fw-bold mb-0"><i class="bi bi-camera-video-fill text-blue me-2"></i>Video Briefs & Explainers</h4>
-          <a href="#studio" class="btn-ghost small" onclick="switchStudioTab('videos')"><i class="bi bi-plus-lg me-1"></i>Add Video in Studio</a>
+          <h4 class="fw-bold mb-0"><i class="bi bi-camera-video-fill text-blue me-2"></i>Video Briefs &amp; Explainers</h4>
+          <a href="#studio" class="btn-ghost small" onclick="openStudioAccount('videos')"><i class="bi bi-plus-lg me-1"></i>Add Video in Studio</a>
         </div>
         <div class="row g-3" id="videoCards"></div>
       </div>
@@ -584,23 +571,23 @@
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
           <div>
-            <div class="eyebrow">Tech & Electronics Partners</div>
-            <h2 class="display fw-bold mt-2">Phones, laptops, gaming PCs <span class="text-blue">& study gear.</span></h2>
+            <div class="eyebrow">Tech &amp; Electronics Partners</div>
+            <h2 class="display fw-bold mt-2">Phones, laptops, gaming PCs <span class="text-blue">&amp; study gear.</span></h2>
             <p class="muted mb-0">Partner storefronts focused strictly on mobile devices, laptops, gaming PCs, and electronics that power research, charting, and mobile learning.</p>
           </div>
-          <a href="#studio" class="btn-ghost small" onclick="switchStudioTab('partners')"><i class="bi bi-link-45deg me-1 text-blue"></i>Manage Partner Links</a>
+          <a href="#studio" class="btn-ghost small" onclick="openStudioAccount('partners')"><i class="bi bi-link-45deg me-1 text-blue"></i>Manage Partners in Studio</a>
         </div>
 
         <div class="surface-soft px-3 py-2 small muted mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
           <span><i class="bi bi-info-circle text-blue me-1"></i><strong>Partner Disclosure:</strong> BlockPulse focuses on investment education and may partner with electronics/tech retailers—some outbound links may earn a referral commission at no extra cost to you.</span>
-          <span class="tag">TECH & ELECTRONICS ONLY</span>
+          <span class="tag">TECH &amp; ELECTRONICS ONLY</span>
         </div>
 
         <div class="sector-tabs" role="tablist" aria-label="Tech partner categories">
           <button type="button" class="sector-btn active" data-partner-cat="all" onclick="filterTechPartners('all')">All Tech</button>
           <button type="button" class="sector-btn" data-partner-cat="phones" onclick="filterTechPartners('phones')">Mobile Phones</button>
-          <button type="button" class="sector-btn" data-partner-cat="laptops-pc" onclick="filterTechPartners('laptops-pc')">Laptops & Gaming PCs</button>
-          <button type="button" class="sector-btn" data-partner-cat="electronics" onclick="filterTechPartners('electronics')">Electronics & Gear</button>
+          <button type="button" class="sector-btn" data-partner-cat="laptops-pc" onclick="filterTechPartners('laptops-pc')">Laptops &amp; Gaming PCs</button>
+          <button type="button" class="sector-btn" data-partner-cat="electronics" onclick="filterTechPartners('electronics')">Electronics &amp; Gear</button>
         </div>
 
         <div class="row g-3" id="techPartnersGrid"></div>
@@ -610,7 +597,7 @@
     <section class="section" id="membership" style="background:var(--panel);border-block:1px solid var(--line)">
       <div class="container">
         <div class="text-center mb-5">
-          <div class="eyebrow">Membership & Billing</div>
+          <div class="eyebrow">Membership &amp; Billing</div>
           <h2 class="display fw-bold mt-2">Start free. <span class="text-blue">Upgrade when ready.</span></h2>
           <p class="muted mb-2">
             Active plan: <strong id="currentPlanLabel" class="text-blue">Free Tier</strong>
@@ -623,8 +610,8 @@
             <div class="card-bp">
               <span class="tag">FREE TIER</span>
               <h3 class="display fw-bold mt-3">$0 <small class="fs-6 muted fw-normal">/ forever</small></h3>
-              <p class="muted small">All six market sectors, line & candle charts, commentary, and full Learning Studio.</p>
-              <ul class="small muted ps-3 mb-4"><li>All 6 sectors & line/candle charts</li><li>Create Learning Studio, watchlists & trade journal</li><li>Academy tracks, videos & security checklists</li></ul>
+              <p class="muted small">All six market sectors, line &amp; candle charts, commentary, and full Learning Studio.</p>
+              <ul class="small muted ps-3 mb-4"><li>All 6 sectors &amp; line/candle charts</li><li>Create Learning Studio, watchlists &amp; trade journal</li><li>Academy tracks, videos &amp; security checklists</li></ul>
               <button type="button" class="btn-ghost w-100" onclick="selectMembership('Free Tier')">Activate Free Tier</button>
             </div>
           </div>
@@ -633,7 +620,7 @@
               <span class="tag" style="color:var(--blue);border-color:var(--blue)">PRO RESEARCH</span>
               <h3 class="display fw-bold mt-3">$19 <small class="fs-6 muted fw-normal">/ month</small></h3>
               <p class="muted small">Deep-dive research notes, checklists and full academy tracks.</p>
-              <ul class="small muted ps-3 mb-4"><li>All Academy modules & progress tracking</li><li>Macro & cross-sector research dossiers</li><li>Priority studio & member tools</li></ul>
+              <ul class="small muted ps-3 mb-4"><li>All Academy modules &amp; progress tracking</li><li>Macro &amp; cross-sector research dossiers</li><li>Priority studio &amp; member tools</li></ul>
               <button type="button" class="btn-primary-bp w-100" onclick="selectMembership('Pro Research ($19/mo)')">Activate Pro Research</button>
             </div>
           </div>
@@ -641,13 +628,14 @@
       </div>
     </section>
 
+    <!-- UNIFIED LEARNING & EXECUTION STUDIO -->
     <section class="section section-sm" id="studio">
       <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
           <div>
-            <div class="eyebrow">Learning & Execution Studio</div>
+            <div class="eyebrow">Learning &amp; Execution Studio</div>
             <h2 class="display fw-bold mt-2">Your complete <span class="text-blue">market studio.</span></h2>
-            <p class="muted mb-0">Manage your custom curriculum, pinned market watchlist, trade journal, strategy playbook, security checklist, and tech partner links.</p>
+            <p class="muted mb-0">Everything about your Studio in one place: studio lessons, lesson builder, watchlist, trade journal, strategy playbook, security vault, briefs, videos, tech partners, and account/billing.</p>
           </div>
           <div id="activeStudioBanner" class="surface-soft px-3 py-2 small">
             <i class="bi bi-mortarboard-fill text-blue me-1"></i>
@@ -655,9 +643,25 @@
           </div>
         </div>
 
+        <!-- Clickable Studio Account Card -->
+        <div class="surface-soft p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" id="studioAccountCard" hidden>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="tag" style="color:var(--blue);border-color:var(--blue)"><i class="bi bi-mortarboard-fill me-1"></i>STUDIO ACCOUNT</span>
+            <strong id="studioCardName"></strong>
+            <span class="mono small muted" id="studioCardHandle"></span>
+            <span class="tag" id="studioCardLevel"></span>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn-ghost py-1 px-2 small" onclick="switchStudioTab('lessons')"><i class="bi bi-collection-play me-1"></i>Studio Lessons (<span id="studioLessonCountBadge">0</span>)</button>
+            <button type="button" class="btn-ghost py-1 px-2 small" onclick="switchStudioTab('watchlist')"><i class="bi bi-star me-1"></i>Watchlist</button>
+            <button type="button" class="btn-ghost py-1 px-2 small" onclick="switchStudioTab('journal')"><i class="bi bi-journal-check me-1"></i>Journal</button>
+            <button type="button" class="btn-ghost py-1 px-2 small" onclick="switchStudioTab('members')"><i class="bi bi-credit-card me-1"></i>Account &amp; Billing</button>
+          </div>
+        </div>
+
         <div class="surface p-4 mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h5 class="fw-bold mb-0"><i class="bi bi-sliders2-vertical text-blue me-2"></i>Studio Identity & Setup</h5>
+            <h5 class="fw-bold mb-0"><i class="bi bi-sliders2-vertical text-blue me-2"></i>Studio Identity &amp; Setup</h5>
             <div class="d-flex align-items-center gap-2" id="savedStudiosWrap" hidden>
               <label for="savedStudiosSelect" class="small muted mb-0">Saved studios:</label>
               <select class="form-select form-select-sm w-auto" id="savedStudiosSelect" onchange="switchSavedStudio(this.value)"></select>
@@ -667,7 +671,7 @@
             <div class="row g-3">
               <div class="col-md-4"><label class="form-label small muted">Studio name</label><input class="form-control" id="studioNameInput" maxlength="80" placeholder="e.g. Forex & Crypto Execution Lab" required></div>
               <div class="col-md-3"><label class="form-label small muted">Studio handle</label><input class="form-control" id="studioHandleInput" maxlength="32" placeholder="@fxpriceaction" required></div>
-              <div class="col-md-3"><label class="form-label small muted">Learning track focus</label><select class="form-select" id="studioFocusInput"><option>Forex & Crypto Mastery</option><option>Metals, Energies & Macro</option><option>Candlesticks, Risk & Sizing</option><option>Crypto & Spot Fundamentals</option></select></div>
+              <div class="col-md-3"><label class="form-label small muted">Learning track focus</label><select class="form-select" id="studioFocusInput"><option>Forex &amp; Crypto Mastery</option><option>Metals, Energies &amp; Macro</option><option>Candlesticks, Risk &amp; Sizing</option><option>Crypto &amp; Spot Fundamentals</option></select></div>
               <div class="col-md-2"><label class="form-label small muted">Audience level</label><select class="form-select" id="studioLevelInput"><option>Beginner</option><option>All Levels</option><option>Intermediate</option></select></div>
               <div class="col-md-9"><label class="form-label small muted">Learning manifesto / what learners will master</label><input class="form-control" id="studioMottoInput" maxlength="220" placeholder="e.g. Step-by-step forex & crypto chart reading, risk math, and calm execution without hype."></div>
               <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn-primary-bp w-100"><i class="bi bi-check2-circle me-1"></i>Save Studio</button></div>
@@ -677,18 +681,33 @@
 
         <div class="surface admin-shell">
           <div class="admin-side">
-            <a class="active" href="#studio" id="tabWatchlist" onclick="switchStudioTab('watchlist');return false"><i class="bi bi-star-fill me-2"></i>Watchlist & Macro</a>
+            <a class="active" href="#studio" id="tabLessonsList" onclick="switchStudioTab('lessons');return false"><i class="bi bi-collection-play-fill me-2"></i>Studio Lessons</a>
+            <a href="#studio" id="tabCurriculum" onclick="switchStudioTab('curriculum');return false"><i class="bi bi-journal-bookmark-fill me-2"></i>Lesson Builder</a>
+            <a href="#studio" id="tabWatchlist" onclick="switchStudioTab('watchlist');return false"><i class="bi bi-star-fill me-2"></i>Watchlist &amp; Macro</a>
             <a href="#studio" id="tabJournal" onclick="switchStudioTab('journal');return false"><i class="bi bi-journal-check me-2"></i>Trade Journal</a>
             <a href="#studio" id="tabPlaybook" onclick="switchStudioTab('playbook');return false"><i class="bi bi-compass-fill me-2"></i>Strategy Playbook</a>
             <a href="#studio" id="tabSecurity" onclick="switchStudioTab('security');return false"><i class="bi bi-shield-lock-fill me-2"></i>Security Vault</a>
-            <a href="#studio" id="tabCurriculum" onclick="switchStudioTab('curriculum');return false"><i class="bi bi-journal-bookmark-fill me-2"></i>Lesson Builder</a>
             <a href="#studio" id="tabPartners" onclick="switchStudioTab('partners');return false"><i class="bi bi-laptop me-2"></i>Tech Partners</a>
             <a href="#studio" id="tabNewBrief" onclick="switchStudioTab('brief');return false"><i class="bi bi-file-earmark-plus me-2"></i>New Brief</a>
             <a href="#studio" id="tabVideos" onclick="switchStudioTab('videos');return false"><i class="bi bi-camera-video me-2"></i>Add Video</a>
-            <a href="#studio" id="tabMembers" onclick="switchStudioTab('members');return false"><i class="bi bi-credit-card-2-front me-2"></i>Account & Billing</a>
+            <a href="#studio" id="tabMembers" onclick="switchStudioTab('members');return false"><i class="bi bi-credit-card-2-front me-2"></i>Account &amp; Billing</a>
           </div>
           <div class="admin-main">
-            <div id="studioPaneWatchlist">
+            <div id="studioPaneLessons">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <span class="tag"><i class="bi bi-mortarboard me-1"></i>STUDIO LESSONS</span>
+                  <h6 class="fw-bold mt-2 mb-0" id="showcaseStudioTitle">Forex &amp; Crypto Studio Lessons</h6>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="tag" id="studioLessonsCompletedBadge">0 COMPLETED</span>
+                  <button type="button" class="btn-primary-bp py-1 px-3 small" onclick="switchStudioTab('curriculum')"><i class="bi bi-plus-lg me-1"></i>Add Lesson</button>
+                </div>
+              </div>
+              <div class="row g-3" id="studioLessonsList"></div>
+            </div>
+
+            <div id="studioPaneWatchlist" hidden>
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
                   <h6 class="fw-bold mb-0">Pinned Market Watchlist</h6>
@@ -703,7 +722,7 @@
 
               <div class="surface-soft p-3">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label for="studioMacroNotesInput" class="small fw-bold text-uppercase mono mb-0" style="letter-spacing:.06em"><i class="bi bi-pencil-square text-blue me-1"></i>Macro & Session Desk Notes</label>
+                  <label for="studioMacroNotesInput" class="small fw-bold text-uppercase mono mb-0" style="letter-spacing:.06em"><i class="bi bi-pencil-square text-blue me-1"></i>Macro &amp; Session Desk Notes</label>
                   <span class="small muted mono" id="macroNotesSavedTag">Auto-saved</span>
                 </div>
                 <textarea class="form-control mb-2" id="studioMacroNotesInput" rows="3" maxlength="2000" placeholder="Jot down key support/resistance levels, upcoming CPI/FOMC events, or session bias…"></textarea>
@@ -716,7 +735,7 @@
             <div id="studioPaneJournal" hidden>
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                  <h6 class="fw-bold mb-0">Trade & Mistake Journal</h6>
+                  <h6 class="fw-bold mb-0">Trade &amp; Mistake Journal</h6>
                   <small class="muted">Log setups, risk percentages, and behavioral tags to spot execution patterns.</small>
                 </div>
                 <div class="d-flex gap-2 flex-wrap" id="journalStatsBadges"></div>
@@ -728,7 +747,7 @@
                   <div class="col-sm-2"><label class="form-label small muted">Risk %</label><input class="form-control form-control-sm" id="journalRiskInput" type="number" step="0.1" min="0" max="100" value="1.0" required></div>
                   <div class="col-sm-2"><label class="form-label small muted">Outcome</label><select class="form-select form-select-sm" id="journalOutcomeInput"><option value="Win">Win (+R)</option><option value="Loss">Loss (-1R)</option><option value="Breakeven">Breakeven</option></select></div>
                   <div class="col-sm-3"><label class="form-label small muted">Execution Tag</label><select class="form-select form-select-sm" id="journalTagInput"><option>Followed Plan</option><option>FOMO Entry</option><option>Moved Stop-Loss</option><option>Over-leveraged</option><option>Early Exit</option></select></div>
-                  <div class="col-sm-9"><input class="form-control form-control-sm mt-1" id="journalNoteInput" maxlength="280" placeholder="Setup thesis & lesson learned (e.g. Waited for 4H liquidity sweep before entry)…"></div>
+                  <div class="col-sm-9"><input class="form-control form-control-sm mt-1" id="journalNoteInput" maxlength="280" placeholder="Setup thesis &amp; lesson learned (e.g. Waited for 4H liquidity sweep before entry)…"></div>
                   <div class="col-sm-3"><button type="submit" class="btn-primary-bp btn-sm w-100 mt-1"><i class="bi bi-plus-circle me-1"></i>Log Trade</button></div>
                 </div>
               </form>
@@ -738,7 +757,7 @@
             <div id="studioPanePlaybook" hidden>
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                  <h6 class="fw-bold mb-0">Personal Strategy Playbook & Pre-Trade Rules</h6>
+                  <h6 class="fw-bold mb-0">Personal Strategy Playbook &amp; Pre-Trade Rules</h6>
                   <small class="muted">Check off your non-negotiable rules before placing any live trade.</small>
                 </div>
                 <button type="button" class="btn-ghost py-1 px-2 small" onclick="resetPlaybookChecks()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset Session Checks</button>
@@ -753,7 +772,7 @@
             <div id="studioPaneSecurity" hidden>
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <div>
-                  <h6 class="fw-bold mb-0">Self-Custody & OpSec Security Vault</h6>
+                  <h6 class="fw-bold mb-0">Self-Custody &amp; OpSec Security Vault</h6>
                   <small class="muted">Audit your hardware wallet backups, 2FA hygiene, and exchange operational security.</small>
                 </div>
                 <span class="tag" id="securityScoreBadge" style="color:var(--green);border-color:var(--green)">0% SECURED</span>
@@ -771,14 +790,14 @@
                 <h6 class="fw-bold mb-0" id="lessonFormHeading">Create a Structured Learning Lesson</h6>
                 <button type="button" class="btn-ghost py-1 px-2 small" id="cancelEditLessonBtn" hidden onclick="cancelLessonEdit()">Cancel edit</button>
               </div>
-              <p class="small muted mb-3">Lessons appear inside your Learning Studio curriculum in the Academy section so learners can open, study, mark complete, or edit them.</p>
+              <p class="small muted mb-3">Lessons appear inside your Studio Lessons tab so you can open, study, mark complete, or edit them anytime.</p>
               <form id="lessonForm">
                 <input type="hidden" id="editingLessonIndex" value="">
                 <div class="row g-3">
                   <div class="col-md-6"><label class="form-label small muted">Lesson title</label><input class="form-control" id="lessonTitleInput" maxlength="120" placeholder="e.g. Forex Pips, Lots & Spreads Explained Simply" required></div>
-                  <div class="col-md-3"><label class="form-label small muted">Track</label><select class="form-select" id="lessonTrackInput"><option>Forex Trading</option><option>Crypto Trading</option><option>Risk & Charts</option></select></div>
+                  <div class="col-md-3"><label class="form-label small muted">Track</label><select class="form-select" id="lessonTrackInput"><option>Forex Trading</option><option>Crypto Trading</option><option>Risk &amp; Charts</option></select></div>
                   <div class="col-md-3"><label class="form-label small muted">Est. duration</label><input class="form-control" id="lessonDurationInput" maxlength="24" placeholder="e.g. 8 min" value="8 min"></div>
-                  <div class="col-12"><label class="form-label small muted">Core lesson summary & key takeaway</label><textarea class="form-control" id="lessonSummaryInput" rows="2" maxlength="1200" placeholder="Explain the concept clearly with 1 practical rule or checklist item…" required></textarea></div>
+                  <div class="col-12"><label class="form-label small muted">Core lesson summary &amp; key takeaway</label><textarea class="form-control" id="lessonSummaryInput" rows="2" maxlength="1200" placeholder="Explain the concept clearly with 1 practical rule or checklist item…" required></textarea></div>
                   <div class="col-md-8"><label class="form-label small muted">Optional video URL (YouTube or .mp4)</label><input class="form-control" id="lessonVideoInput" maxlength="400" placeholder="https://www.youtube.com/watch?v=... (optional)"></div>
                   <div class="col-md-4 d-flex align-items-end"><button type="submit" class="btn-primary-bp w-100" id="lessonSubmitBtn"><i class="bi bi-plus-circle me-1"></i>Add Lesson to Studio</button></div>
                 </div>
@@ -787,7 +806,7 @@
 
             <div id="studioPanePartners" hidden>
               <div class="mb-3">
-                <h6 class="fw-bold mb-1">Tech & Electronics Partner Storefronts</h6>
+                <h6 class="fw-bold mb-1">Tech &amp; Electronics Partner Storefronts</h6>
                 <small class="muted">Update your tracked partner/affiliate links for mobile phone, laptop, gaming PC, and electronics storefronts, or add a new tech partner.</small>
               </div>
               <div class="d-grid gap-2 mb-3" id="studioPartnerLinksList"></div>
@@ -795,7 +814,7 @@
                 <div class="small fw-bold mb-2">Add a Tech / Electronics Partner</div>
                 <div class="row g-2">
                   <div class="col-sm-4"><input class="form-control form-control-sm" id="newPartnerName" maxlength="70" placeholder="Store or app name" required></div>
-                  <div class="col-sm-3"><select class="form-select form-select-sm" id="newPartnerCat"><option value="phones">Mobile Phones</option><option value="laptops-pc">Laptops & Gaming PCs</option><option value="electronics">Electronics & Gear</option></select></div>
+                  <div class="col-sm-3"><select class="form-select form-select-sm" id="newPartnerCat"><option value="phones">Mobile Phones</option><option value="laptops-pc">Laptops &amp; Gaming PCs</option><option value="electronics">Electronics &amp; Gear</option></select></div>
                   <div class="col-sm-5"><input class="form-control form-control-sm" id="newPartnerUrl" maxlength="400" placeholder="https://partner-link.example.com" required></div>
                   <div class="col-sm-9"><input class="form-control form-control-sm mt-1" id="newPartnerDesc" maxlength="180" placeholder="Short use-case for learners/traders (e.g. Fast multi-monitor laptops for charting)…" required></div>
                   <div class="col-sm-3"><button type="submit" class="btn-primary-bp btn-sm w-100 mt-1"><i class="bi bi-plus-lg me-1"></i>Add Partner</button></div>
@@ -807,7 +826,7 @@
               <form id="briefForm">
                 <div class="row g-3">
                   <div class="col-md-8"><label class="form-label small muted">Brief headline</label><input class="form-control" id="briefTitle" maxlength="140" placeholder="e.g. Gold & crude oil reactions to macro prints" required></div>
-                  <div class="col-md-4"><label class="form-label small muted">Category</label><select class="form-select" id="briefTag"><option>FOREX & MACRO</option><option>CRYPTO & CUSTODY</option><option>RISK DISCIPLINE</option><option>METALS & ENERGIES</option></select></div>
+                  <div class="col-md-4"><label class="form-label small muted">Category</label><select class="form-select" id="briefTag"><option>FOREX &amp; MACRO</option><option>CRYPTO &amp; CUSTODY</option><option>RISK DISCIPLINE</option><option>METALS &amp; ENERGIES</option></select></div>
                   <div class="col-12"><label class="form-label small muted">Summary</label><textarea class="form-control" id="briefSummary" rows="2" maxlength="900" placeholder="Concise, verified educational takeaway…" required></textarea></div>
                   <div class="col-12"><button class="btn-primary-bp" type="submit"><i class="bi bi-plus-lg me-1"></i>Publish to Research Desk</button></div>
                 </div>
@@ -825,10 +844,10 @@
             </div>
 
             <div id="studioPaneMembers" hidden>
-              <h6 class="fw-bold mb-2">Account, Billing & Membership Status</h6>
-              <p class="muted small mb-3" id="studioAccountSummary">Open Profile & Background Settings or sign in to manage display name, photo/avatar, background, email verification, and billing.</p>
+              <h6 class="fw-bold mb-2">Account, Billing &amp; Membership Status</h6>
+              <p class="muted small mb-3" id="studioAccountSummary">Open Profile &amp; Background Settings or sign in to manage display name, photo/avatar, background, email verification, and billing.</p>
               <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="btn-primary-bp small" onclick="openProfileSettings()"><i class="bi bi-person-circle me-1"></i>Profile & Background</button>
+                <button type="button" class="btn-primary-bp small" onclick="openProfileSettings()"><i class="bi bi-person-circle me-1"></i>Profile &amp; Background</button>
                 <button type="button" class="btn-ghost small" onclick="openAccountBilling()"><i class="bi bi-credit-card me-1"></i>Manage Billing Method</button>
               </div>
             </div>
@@ -844,18 +863,18 @@
     </div>
   </footer>
 
-  <!-- INTERACTIVE MARKET CHART MODAL (OPENS ON ROW CLICK) -->
+  <!-- INTERACTIVE MARKET CHART MODAL -->
   <div class="modal fade" id="marketChartModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header border-0 pb-2">
           <div>
             <div class="d-flex align-items-center gap-2 flex-wrap">
-              <h5 class="modal-title fw-bold mb-0" id="modalMarketTitle">Gold (XAU/USD)</h5>
-              <span class="tag" id="modalMarketSector">METALS</span>
-              <span class="pill down" id="modalMarketDelta">-2.15% (7D)</span>
+              <h5 class="modal-title fw-bold mb-0" id="modalMarketTitle">Bitcoin (BTC/USD)</h5>
+              <span class="tag" id="modalMarketSector">CRYPTO</span>
+              <span class="pill down" id="modalMarketDelta">-14.80% (7D)</span>
             </div>
-            <small class="muted mono" id="modalMarketSubtitle">Live Quote · Line & Candlestick View</small>
+            <small class="muted mono" id="modalMarketSubtitle">Live Quote · Line &amp; Candlestick View</small>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close chart"></button>
         </div>
@@ -874,7 +893,7 @@
           </div>
 
           <div class="trend-stage mb-2" id="modalTrendStage" style="height:245px;touch-action:pan-y">
-            <div class="trend-tooltip" id="modalTrendTooltip">Touch or hover chart to inspect price / OHLC</div>
+            <div class="trend-tooltip" id="modalTrendTooltip">Touch or hover chart to inspect moving price / OHLC</div>
             <svg id="modalTrendChart" viewBox="0 0 600 220" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="modalAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -902,9 +921,10 @@
           </div>
 
           <div class="surface-soft p-3">
-            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em"><i class="bi bi-chat-square-quote-fill text-blue me-1"></i>Market Context</div>
+            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em"><i class="bi bi-chat-square-quote-fill text-blue me-1"></i>Market Context &amp; Price Drivers</div>
             <p class="small fw-semibold mb-1" id="modalCommentaryHeadline"></p>
-            <p class="small muted mb-0" id="modalCommentaryBody"></p>
+            <p class="small muted mb-2" id="modalCommentaryBody"></p>
+            <div class="small muted" id="modalMarketDrivers"></div>
           </div>
         </div>
       </div>
@@ -930,7 +950,7 @@
               <div class="small fw-bold">Track Progress: <span class="text-blue mono" id="trackReaderProgressText">0%</span></div>
               <small class="muted">Tap below after reading to advance your track progress by +25%.</small>
             </div>
-            <button type="button" class="btn-primary-bp" id="trackReaderAdvanceBtn"><i class="bi bi-check2-circle me-1"></i>Complete Step & Advance (+25%)</button>
+            <button type="button" class="btn-primary-bp" id="trackReaderAdvanceBtn"><i class="bi bi-check2-circle me-1"></i>Complete Step &amp; Advance (+25%)</button>
           </div>
         </div>
       </div>
@@ -951,7 +971,7 @@
         <div class="modal-body pt-0">
           <div class="small muted mono mb-3" id="studyModalMeta">Duration · Status</div>
           <div class="surface-soft p-3 mb-3">
-            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em">Key Takeaway & Study Notes</div>
+            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em">Key Takeaway &amp; Study Notes</div>
             <p class="mb-0 small" id="studyModalSummary"></p>
           </div>
           <div id="studyModalVideoWrap" class="mb-3" hidden>
@@ -972,12 +992,12 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header border-0">
-          <h5 class="modal-title fw-bold" id="accountModalTitle">Profile, Background & Account</h5>
+          <h5 class="modal-title fw-bold" id="accountModalTitle">Profile, Background &amp; Account</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body pt-0">
           <div class="d-flex gap-2 mb-3">
-            <button type="button" class="btn-primary-bp flex-fill" id="profileTabBtn" onclick="switchAccountSection('profile')"><i class="bi bi-person-badge me-1"></i>Profile & BG</button>
+            <button type="button" class="btn-primary-bp flex-fill" id="profileTabBtn" onclick="switchAccountSection('profile')"><i class="bi bi-person-badge me-1"></i>Profile &amp; BG</button>
             <button type="button" class="btn btn-outline-secondary flex-fill" id="billingTabBtn" onclick="switchAccountSection('billing')"><i class="bi bi-credit-card me-1"></i>Billing</button>
           </div>
 
@@ -987,7 +1007,7 @@
                 <div class="avatar-preview-lg" id="profileModalAvatarPreview">BP</div>
                 <div class="min-w-0 flex-fill">
                   <div class="fw-bold fs-6 text-truncate" id="userDisplayName">BlockPulse Learner</div>
-                  <div class="small mono text-truncate muted" id="userDisplayEmail">Guest mode · Saved locally & synced when signed in</div>
+                  <div class="small mono text-truncate muted" id="userDisplayEmail">Guest mode · Saved locally &amp; synced when signed in</div>
                   <div class="mt-1 d-flex align-items-center gap-2 flex-wrap">
                     <span class="tag" id="userVerifiedBadge">Guest / Local</span>
                     <span class="small muted">Plan: <strong class="text-blue" id="profilePlanLabel">Free Tier</strong></span>
@@ -1201,7 +1221,7 @@
       showToast("Connection hiccup while syncing—your local changes remain saved.");
     });
 
-    function navigateFromMenu(e, openProfile, targetSelector) {
+    function navigateFromMenu(e, openProfile, targetSelector, studioTab = "lessons") {
       if (e) e.preventDefault();
       const menuEl = document.getElementById("mobileMenu");
       const instance = menuEl ? bootstrap.Offcanvas.getInstance(menuEl) : null;
@@ -1213,6 +1233,7 @@
         } else if (targetSelector) {
           const target = document.querySelector(targetSelector);
           if (target) target.scrollIntoView({ behavior: "smooth" });
+          if (targetSelector === "#studio") switchStudioTab(studioTab);
         }
       }, 260);
     }
@@ -1228,14 +1249,10 @@
       const allowed = ["navy-grid", "aurora", "obsidian", "warm-sand"];
       browsingBg = allowed.includes(bgKey) ? bgKey : "navy-grid";
       document.documentElement.setAttribute("data-bg", browsingBg);
-      if (browsingBg === "warm-sand") {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
       document.querySelectorAll("[data-bg-choice]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.bgChoice === browsingBg);
       });
       localStorage.setItem("bp-bg", browsingBg);
-      localStorage.setItem("bp-theme", document.documentElement.getAttribute("data-theme") || "dark");
     }
     function setBrowsingBackground(bgKey) {
       applyBrowsingBackground(bgKey);
@@ -1589,7 +1606,7 @@
     let techPartners = safeJsonParse("bp-tech-partners", null) || [...DEFAULT_TECH_PARTNERS];
     let activePartnerCategory = "all";
 
-    let studioWatchlist = safeJsonParse("bp-studio-watchlist", ["xauusd", "btcusd", "ukoil", "usdaed"]);
+    let studioWatchlist = safeJsonParse("bp-studio-watchlist", ["btcusd", "xauusd", "ukoil", "usdaed"]);
     let studioMacroNotes = localStorage.getItem("bp-studio-macro-notes") || "";
     let studioJournal = safeJsonParse("bp-studio-journal", []);
     let studioPlaybook = safeJsonParse("bp-studio-playbook", null) || [...DEFAULT_PLAYBOOK_RULES];
@@ -1660,19 +1677,19 @@
       if (Array.isArray(remote.billingHistory)) billingHistory = remote.billingHistory;
       if ("studio" in remote && remote.studio) studioData = remote.studio;
       if (Array.isArray(remote.studios)) savedStudios = remote.studios;
-      if (Array.isArray(remote.lessons)) studioLessons = remote.lessons;
-      if (Array.isArray(remote.briefs)) customBriefs = remote.briefs;
-      if (Array.isArray(remote.videos)) customVideos = remote.videos;
-      if (Array.isArray(remote.techPartners)) techPartners = remote.techPartners;
-      if (Array.isArray(remote.watchlist)) studioWatchlist = remote.watchlist;
-      if (typeof remote.macroNotes === "string") {
+      if (Array.isArray(remote.lessons) && remote.lessons.length) studioLessons = remote.lessons;
+      if (Array.isArray(remote.briefs) && remote.briefs.length) customBriefs = remote.briefs;
+      if (Array.isArray(remote.videos) && remote.videos.length) customVideos = remote.videos;
+      if (Array.isArray(remote.techPartners) && remote.techPartners.length) techPartners = remote.techPartners;
+      if (Array.isArray(remote.watchlist) && remote.watchlist.length) studioWatchlist = remote.watchlist;
+      if (typeof remote.macroNotes === "string" && remote.macroNotes.trim()) {
         studioMacroNotes = remote.macroNotes;
         const notesEl = document.getElementById("studioMacroNotesInput");
         if (notesEl) notesEl.value = studioMacroNotes;
       }
-      if (Array.isArray(remote.journal)) studioJournal = remote.journal;
-      if (Array.isArray(remote.playbook)) studioPlaybook = remote.playbook;
-      if (Array.isArray(remote.security)) studioSecurity = remote.security;
+      if (Array.isArray(remote.journal) && remote.journal.length) studioJournal = remote.journal;
+      if (Array.isArray(remote.playbook) && remote.playbook.length) studioPlaybook = remote.playbook;
+      if (Array.isArray(remote.security) && remote.security.length) studioSecurity = remote.security;
 
       persistAllState(false);
       renderCourses();
@@ -1858,17 +1875,18 @@
       const listEl = document.getElementById("studioLessonsList");
       const titleEl = document.getElementById("showcaseStudioTitle");
       const compBadge = document.getElementById("studioLessonsCompletedBadge");
+      const countBadge = document.getElementById("studioLessonCountBadge");
       const completedCount = studioLessons.filter(l => Boolean(l.completed)).length;
       if (compBadge) compBadge.textContent = `${completedCount} / ${studioLessons.length} COMPLETED`;
+      if (countBadge) countBadge.textContent = String(studioLessons.length);
       if (titleEl) {
-        const baseTitle = studioData?.name
+        titleEl.textContent = studioData?.name
           ? `${escapeHtml(studioData.name)} — Forex & Crypto Lessons (${studioLessons.length})`
           : `Forex & Crypto Studio Lessons (${studioLessons.length})`;
-        titleEl.textContent = baseTitle;
       }
       if (!listEl) return;
       if (!studioLessons.length) {
-        listEl.innerHTML = `<div class="col-12"><p class="muted small mb-0">No custom lessons yet. Use the Lesson Builder below to add your first lesson.</p></div>`;
+        listEl.innerHTML = `<div class="col-12"><p class="muted small mb-0">No custom lessons yet. Use Lesson Builder to add your first lesson.</p></div>`;
         return;
       }
       listEl.innerHTML = studioLessons.map((les, idx) => `
@@ -2181,12 +2199,38 @@
       document.getElementById("studioMottoInput").value = studio.motto || "";
     }
 
+    function renderStudioAccountBar(studio) {
+      const card = document.getElementById("studioAccountCard");
+      const headerBtn = document.getElementById("studioHeaderBadgeBtn");
+      const countBadge = document.getElementById("studioLessonCountBadge");
+      if (countBadge) countBadge.textContent = String(studioLessons.length);
+
+      if (!studio) {
+        if (card) card.hidden = true;
+        if (headerBtn) headerBtn.hidden = true;
+        return;
+      }
+
+      if (card) {
+        card.hidden = false;
+        document.getElementById("studioCardName").textContent = studio.name || "My Studio";
+        document.getElementById("studioCardHandle").textContent = studio.handle || "";
+        document.getElementById("studioCardLevel").textContent = studio.level || "All Levels";
+      }
+
+      if (headerBtn) {
+        headerBtn.hidden = false;
+        headerBtn.innerHTML = `<i class="bi bi-mortarboard-fill me-1 text-blue"></i>${escapeHtml(studio.name)}`;
+      }
+    }
+
     function renderStudioBanner(studio) {
       const el = document.getElementById("studioStatusText");
       if (el && studio) {
         const lvl = studio.level ? ` · <span class="tag">${escapeHtml(studio.level)}</span>` : "";
         el.innerHTML = `Active Studio: <strong>${escapeHtml(studio.name)}</strong> (${escapeHtml(studio.handle)}) · <span class="text-blue">${escapeHtml(studio.focus)}</span>${lvl}`;
       }
+      renderStudioAccountBar(studio);
       renderStudioLessons();
     }
 
@@ -2219,6 +2263,33 @@
     }
     renderSavedStudiosDropdown();
 
+    function switchStudioTab(tab) {
+      const map = {
+        lessons: ["studioPaneLessons", "tabLessonsList"],
+        curriculum: ["studioPaneCurriculum", "tabCurriculum"],
+        watchlist: ["studioPaneWatchlist", "tabWatchlist"],
+        journal: ["studioPaneJournal", "tabJournal"],
+        playbook: ["studioPanePlaybook", "tabPlaybook"],
+        security: ["studioPaneSecurity", "tabSecurity"],
+        partners: ["studioPanePartners", "tabPartners"],
+        brief: ["studioPaneBrief", "tabNewBrief"],
+        videos: ["studioPaneVideos", "tabVideos"],
+        members: ["studioPaneMembers", "tabMembers"]
+      };
+      Object.entries(map).forEach(([key, [paneId, tabId]]) => {
+        const pane = document.getElementById(paneId);
+        const btn = document.getElementById(tabId);
+        if (pane) pane.hidden = key !== tab;
+        if (btn) btn.classList.toggle("active", key === tab);
+      });
+    }
+
+    function openStudioAccount(preferredTab = "lessons") {
+      const studioEl = document.getElementById("studio");
+      if (studioEl) studioEl.scrollIntoView({ behavior: "smooth" });
+      switchStudioTab(preferredTab);
+    }
+
     document.getElementById("createStudioForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("studioNameInput").value.trim();
@@ -2235,28 +2306,9 @@
       persistAllState(true);
       renderStudioBanner(studioData);
       renderSavedStudiosDropdown();
-      showToast(`Studio "${name}" saved!`);
+      switchStudioTab("lessons");
+      showToast(`Studio "${name}" saved—everything is ready under Studio!`);
     });
-
-    function switchStudioTab(tab) {
-      const map = {
-        watchlist: ["studioPaneWatchlist", "tabWatchlist"],
-        journal: ["studioPaneJournal", "tabJournal"],
-        playbook: ["studioPanePlaybook", "tabPlaybook"],
-        security: ["studioPaneSecurity", "tabSecurity"],
-        curriculum: ["studioPaneCurriculum", "tabCurriculum"],
-        partners: ["studioPanePartners", "tabPartners"],
-        brief: ["studioPaneBrief", "tabNewBrief"],
-        videos: ["studioPaneVideos", "tabVideos"],
-        members: ["studioPaneMembers", "tabMembers"]
-      };
-      Object.entries(map).forEach(([key, [paneId, tabId]]) => {
-        const pane = document.getElementById(paneId);
-        const btn = document.getElementById(tabId);
-        if (pane) pane.hidden = key !== tab;
-        if (btn) btn.classList.toggle("active", key === tab);
-      });
-    }
 
     function renderCustomBriefs() {
       const grid = document.getElementById("researchCards");
@@ -2305,6 +2357,82 @@
       { id: "ukoil", name: "Brent Crude", symbol: "UKOIL", sector: "energies", sectorLabel: "ENERGIES", price: 91.33, chg24: -0.71, chg7d: -6.40, note: "Global crude benchmark", specNote: "Energy · Global crude spot/CFD", decimals: 2, prefix: "$", tickVol: 0.0016, liveApi: false },
       { id: "usoil", name: "WTI Crude", symbol: "USOIL", sector: "energies", sectorLabel: "ENERGIES", price: 86.01, chg24: -0.54, chg7d: -5.90, note: "US light sweet crude", specNote: "Energy · US benchmark crude", decimals: 2, prefix: "$", tickVol: 0.0016, liveApi: false }
     ];
+
+    const MARKET_EXPLANATIONS = {
+      btcusd: {
+        summary: "Bitcoin (BTC/USD) is a 24/7 digital asset and the primary liquidity benchmark across cryptocurrency markets.",
+        drivers: "Moved by spot exchange and ETF flows, global liquidity and interest rate expectations, halving supply cycles, and derivatives leverage or liquidations.",
+        readingMoves: "In Line mode, follow multi-period trend direction and major range zones. In Candlestick mode, watch wicks around key levels where leveraged positions get squeezed."
+      },
+      ethusd: {
+        summary: "Ethereum (ETH/USD) trades 24/7 as a major smart-contract network and broader altcoin risk indicator.",
+        drivers: "Moved by BTC trend momentum, on-chain activity/fees, staking and Layer-2 liquidity, and crypto risk sentiment.",
+        readingMoves: "Compare ETH candle strength against BTC: clean candle closes with follow-through signal momentum, while long upper wicks warn of fading rallies."
+      },
+      solusd: {
+        summary: "Solana (SOL/USD) is a high-throughput blockchain asset that typically experiences wider percentage swings than BTC.",
+        drivers: "Moved by network throughput and ecosystem volume, DeFi/on-chain activity, and high-beta crypto risk appetite.",
+        readingMoves: "Expect wider candle bodies and faster reversals—size positions conservatively relative to stop distance."
+      },
+      xauusd: {
+        summary: "Gold (XAU/USD) is spot bullion priced in USD per troy ounce, widely tracked as a store of value and macro hedge.",
+        drivers: "Moved by US real interest rates, US Dollar index swings, central bank reserve demand, inflation expectations, and geopolitical risk.",
+        readingMoves: "Use Line mode to spot trend structure and Candlestick mode near key levels or macro releases to read buyer/seller rejection."
+      },
+      xagusd: {
+        summary: "Silver (XAG/USD) combines precious-metal safe-haven demand with industrial and electronics usage.",
+        drivers: "Moved by gold trends, industrial manufacturing sentiment, real yields, and USD strength—often moving sharper than gold.",
+        readingMoves: "Watch whether silver confirms gold breakouts or pulls back sharply after rapid spikes."
+      },
+      usdaed: {
+        summary: "USD/AED shows the exchange rate between the US Dollar and the UAE Dirham, pegged at 3.6725 AED per USD.",
+        drivers: "Anchored by the currency peg, keeping spot moves within a tight range around 3.6725.",
+        readingMoves: "Price stays tightly bounded; focus on decimal precision and conversion spreads rather than wide trend swings."
+      },
+      usdtry: {
+        summary: "USD/TRY measures the US Dollar against the Turkish Lira.",
+        drivers: "Moved by Turkish central bank policy rates, inflation dynamics, reserve/external flows, and carry costs.",
+        readingMoves: "Check central bank policy events and holding/carry costs, as policy shifts and trend drift can shape direction."
+      },
+      hgusd: {
+        summary: "Copper (HG/USD) is an industrial metal often watched as a barometer of global manufacturing and construction demand.",
+        drivers: "Moved by global industrial/PMI data, major importer demand, mine supply headlines, and inventory levels.",
+        readingMoves: "Use Line mode for multi-week trend direction and Candlestick mode to spot exhaustion wicks at range edges."
+      },
+      zwusd: {
+        summary: "Wheat (ZW/USD) is an agricultural benchmark sensitive to weather and global grain supply chains.",
+        drivers: "Moved by planting and harvest weather in key exporting regions, crop reports, export flows, and seasonal demand.",
+        readingMoves: "Weather headlines can trigger sharp moves or gaps—avoid oversized risk right into major crop reports."
+      },
+      us500: {
+        summary: "US500 tracks 500 large-cap US companies as a broad benchmark for US equity market performance.",
+        drivers: "Moved by corporate earnings, Federal Reserve/rate expectations, inflation and jobs data, and institutional flows.",
+        readingMoves: "Watch session opens and macro data prints where index candles often expand quickly."
+      },
+      us100: {
+        summary: "US100 tracks 100 large non-financial Nasdaq companies, heavily weighted toward technology and growth.",
+        drivers: "Moved by mega-cap tech earnings, AI/capex spending themes, bond yields/interest rates, and growth vs. value rotation.",
+        readingMoves: "Higher rate sensitivity means sharper intraday swings—use clear stop levels on both Line and Candlestick views."
+      },
+      ukoil: {
+        summary: "Brent Crude (UKOIL) is the international benchmark price for crude oil.",
+        drivers: "Moved by OPEC+ supply decisions, global transport/industrial demand, geopolitical/shipping risks, and inventory data.",
+        readingMoves: "Geopolitical or OPEC+ headlines can spark rapid directional candles—keep risk sizing disciplined."
+      },
+      usoil: {
+        summary: "WTI Crude (USOIL) is the US benchmark for light, sweet crude oil.",
+        drivers: "Moved by US production and inventory reports, refining demand, OPEC+ cues, and crude benchmark spreads.",
+        readingMoves: "Track WTI alongside Brent and inspect candle bodies vs. wicks around weekly inventory releases."
+      }
+    };
+
+    function getMarketExplanation(item) {
+      return MARKET_EXPLANATIONS[item.id] || {
+        summary: `${item.name} (${item.symbol}) in the ${item.sectorLabel} sector (${item.note}).`,
+        drivers: `Price moves reflect ${item.sectorLabel.toLowerCase()} supply and demand, session liquidity, and broader macro conditions.`,
+        readingMoves: "Use Line mode to view clean trend direction and Candlestick mode to inspect open, high, low, and close momentum."
+      };
+    }
 
     const CARD_TF_CONFIG = {
       "1H": { mult: 0.45, tickScale: 0.55 },
@@ -2683,7 +2811,7 @@
       const coords = pts.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`);
       const areaD = [
         `${toX(0).toFixed(1)},${(padT + plotH).toFixed(1)}`,
-        ...coords.map(c => `${c}`),
+        ...coords,
         `${toX(pts.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`
       ].join(" ");
 
@@ -2755,6 +2883,7 @@
         const fromHighPct = high ? ((livePrice - high) / high) * 100 : 0;
         const aboveLowPct = low ? ((livePrice - low) / low) * 100 : 0;
         const downSteps = pts.filter((v, i) => i > 0 && v < pts[i - 1]).length;
+        const exp = getMarketExplanation(item);
 
         const tfButtons = ["1H", "4H", "1D", "7D"].map(t =>
           `<button type="button" class="bp-tf-pill ${st.tf === t ? "active" : ""}" onclick="event.stopPropagation();setMarketCardTf('${escapeHtml(item.id)}','${t}')">${t}</button>`
@@ -2808,7 +2937,7 @@
             </div>
 
             <button type="button" class="bp-specs-toggle" onclick="toggleMarketCardSpecs('${escapeHtml(item.id)}')">
-              <span>Market Specs &amp; Context</span>
+              <span>Market Specs &amp; What Moves It</span>
               <i class="bi ${st.specsOpen ? "bi-chevron-up" : "bi-chevron-down"}"></i>
             </button>
 
@@ -2819,7 +2948,7 @@
                 <div class="bp-spec-cell"><span class="bp-spec-lbl">Distance to High / Low</span><span class="bp-spec-val">${fromHighPct.toFixed(2)}% / +${aboveLowPct.toFixed(2)}%</span></div>
                 <div class="bp-spec-cell"><span class="bp-spec-lbl">Lower Steps / Spec</span><span class="bp-spec-val">${downSteps}/${pts.length - 1} · ${escapeHtml(item.specNote)}</span></div>
               </div>
-              <div class="bp-spec-note">${escapeHtml(item.name)} (${escapeHtml(item.symbol)}) sits at <strong>${posPct.toFixed(1)}%</strong> of its ${escapeHtml(st.tf)} range (${escapeHtml(zone.toLowerCase())}). ${escapeHtml(item.note)}.</div>
+              <div class="bp-spec-note">${escapeHtml(exp.summary)} <strong>Drivers:</strong> ${escapeHtml(exp.drivers)}</div>
             </div>
           </article>
         `;
@@ -2901,6 +3030,7 @@
       const deltaPct = days === 1 ? item.chg24 : days === 7 ? item.chg7d : item.chg7d * 1.25;
       const tfLabel = days === 1 ? "24H" : days === 7 ? "7D" : "30D";
       const bullishCandles = candles.filter(c => c.close >= c.open).length;
+      const exp = getMarketExplanation(item);
 
       const tone = deltaPct > 1.2
         ? `shows upward momentum over the ${tfLabel} view (${bullishCandles}/${candles.length} candles closed higher)`
@@ -2908,21 +3038,13 @@
         ? `is under selling pressure over the ${tfLabel} view (${candles.length - bullishCandles}/${candles.length} candles closed lower)`
         : `is trading in a balanced range over the ${tfLabel} view`;
 
-      const sectorGuidance = {
-        metals: "Watch real yields, US dollar shifts, and safe-haven flows before sizing entries.",
-        commodities: "Track supply/demand headlines and seasonal inventory updates for sudden breakouts.",
-        crypto: "Monitor liquidity, leverage unwinding, and key round-number support/resistance zones.",
-        indices: "Watch macro data, earnings/rates expectations, and index volatility spikes.",
-        energies: "Crude oil reacts sharply to geopolitical headlines, OPEC+ supply cues, and growth data.",
-        forex: "FX pairs respond to interest rate differentials, macro prints, and session liquidity."
-      }[item.sector] || "Manage risk carefully relative to timeframe volatility.";
-
       return {
         deltaPct,
         minVal,
         maxVal,
         headline: `${item.name} (${item.symbol}) ${tone}.`,
-        body: `Live quote ${fmtAssetPrice(item.price, item)} across a ${tfLabel} range of ${fmtAssetPrice(minVal, item)} to ${fmtAssetPrice(maxVal, item)}. ${sectorGuidance} Educational commentary only—not financial advice.`
+        body: `${exp.summary} Live quote ${fmtAssetPrice(item.price, item)} across a ${tfLabel} range of ${fmtAssetPrice(minVal, item)} to ${fmtAssetPrice(maxVal, item)}. Educational commentary only—not financial advice.`,
+        drivers: `What moves ${item.symbol}: ${exp.drivers} How to read moves: ${exp.readingMoves}`
       };
     }
 
@@ -2971,6 +3093,55 @@
       }
     }
 
+    function appendLiveTickToSeries(item) {
+      if (!candleSeries.length) return;
+      const last = candleSeries[candleSeries.length - 1];
+      const nextPrice = item.price;
+      last.close = nextPrice;
+      last.high = Math.max(last.high, nextPrice);
+      last.low = Math.min(last.low, nextPrice);
+      last.time = Date.now();
+      lineSeries = candleSeries.map(c => ({ time: c.time, price: c.close }));
+    }
+
+    function refreshLiveChartOnly(item) {
+      if (!item || !candleSeries.length) return;
+      drawSvgSeries(item, candleSeries, lineSeries, {
+        lineGroup: "lineSeriesGroup",
+        candleGroup: "candleSeriesGroup",
+        linePath: "trendLinePath",
+        areaPath: "trendAreaPath"
+      });
+      drawSvgSeries(item, candleSeries, lineSeries, {
+        lineGroup: "modalLineGroup",
+        candleGroup: "modalCandleGroup",
+        linePath: "modalLinePath",
+        areaPath: "modalAreaPath"
+      });
+
+      const lows = candleSeries.map(c => c.low);
+      const highs = candleSeries.map(c => c.high);
+      const minVal = Math.min(...lows);
+      const maxVal = Math.max(...highs);
+      const nowStr = fmtAssetPrice(item.price, item);
+      const lowStr = fmtAssetPrice(minVal, item);
+      const highStr = fmtAssetPrice(maxVal, item);
+
+      const setTxt = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+      setTxt("detailRangeLow", lowStr);
+      setTxt("detailRangeNow", nowStr);
+      setTxt("detailRangeHigh", highStr);
+      setTxt("modalRangeLow", lowStr);
+      setTxt("modalRangeNow", nowStr);
+      setTxt("modalRangeHigh", highStr);
+
+      const mSub = document.getElementById("modalMarketSubtitle");
+      if (mSub) mSub.textContent = `${nowStr} · ${item.note}`;
+    }
+
     function renderChart(item) {
       if (!item) return;
       candleSeries = generateSeries(item, selectedDays);
@@ -3005,6 +3176,7 @@
       document.getElementById("detailRangeHigh").textContent = fmtAssetPrice(commentary.maxVal, item);
       document.getElementById("coinCommentaryHeadline").textContent = commentary.headline;
       document.getElementById("coinCommentaryBody").textContent = commentary.body;
+      document.getElementById("coinMarketDrivers").textContent = commentary.drivers;
 
       const modalBadge = document.getElementById("modalMarketDelta");
       if (modalBadge) { modalBadge.className = pillClass; modalBadge.textContent = deltaStr; }
@@ -3018,6 +3190,7 @@
         document.getElementById("modalRangeHigh").textContent = fmtAssetPrice(commentary.maxVal, item);
         document.getElementById("modalCommentaryHeadline").textContent = commentary.headline;
         document.getElementById("modalCommentaryBody").textContent = commentary.body;
+        document.getElementById("modalMarketDrivers").textContent = commentary.drivers;
       }
 
       updatePinButtonUI();
@@ -3105,7 +3278,10 @@
       });
       renderMarketListAndTicker();
       const activeItem = MARKET_SECTORS.find(x => x.id === selectedItemId) || MARKET_SECTORS[0];
-      renderChart(activeItem);
+      if (activeItem) {
+        appendLiveTickToSeries(activeItem);
+        refreshLiveChartOnly(activeItem);
+      }
     }
 
     function setFeedNotice(msg) {
@@ -3122,7 +3298,13 @@
 
     async function syncLiveCryptoPrices() {
       try {
-        const res = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana&order=market_cap_desc&price_change_percentage=24h,7d");
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        const res = await fetch(
+          "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana&order=market_cap_desc&price_change_percentage=24h,7d",
+          controller ? { signal: controller.signal } : undefined
+        );
+        if (timer) clearTimeout(timer);
         if (!res.ok) {
           setFeedNotice("Live crypto feed is taking a quick breather—cross-sector market updates & tick stream stay active.");
           return;
@@ -3142,7 +3324,10 @@
         });
         renderMarketListAndTicker();
         const activeItem = MARKET_SECTORS.find(x => x.id === selectedItemId) || MARKET_SECTORS[0];
-        renderChart(activeItem);
+        if (activeItem) {
+          appendLiveTickToSeries(activeItem);
+          refreshLiveChartOnly(activeItem);
+        }
       } catch {
         setFeedNotice("Live crypto endpoint took a moment to respond—all other sector updates & tick stream continue smoothly.");
       }
@@ -3204,7 +3389,7 @@
         const item = MARKET_SECTORS.find(x => x.id === selectedItemId) || MARKET_SECTORS[0];
         const rect = stage.getBoundingClientRect();
         const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const idx = Math.min(candleSeries.length - 1, Math.floor(relX * candleSeries.length));
+        const idx = Math.min(candleSeries.length - 1, Math.max(0, Math.round(relX * (candleSeries.length - 1))));
         const c = candleSeries[idx];
 
         const lows = candleSeries.map(x => x.low);
@@ -3270,6 +3455,10 @@
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const esc = (s) => typeof window.escapeHtml === "function"
+      ? window.escapeHtml(s)
+      : String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     const firebaseConfig = {
       apiKey: "AIzaSyCpeVpaYY1BM4NJ7GxbGW19QygIhS3JQr0",
@@ -3417,7 +3606,7 @@
         studioSummary.textContent = `Signed in as ${displayName} (${email}) · ${verified ? "Email verified" : "Email unverified"}`;
       }
       if (navAccountBtn) {
-        navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(displayName)}`;
+        navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${esc(displayName)}`;
       }
       renderAvatarEverywhere(displayName);
     }
@@ -3495,44 +3684,52 @@
         profilePrefs.displayName = newName;
         localStorage.setItem("bp-profile-prefs", JSON.stringify(profilePrefs));
         document.getElementById("userDisplayName").textContent = newName;
-        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(newName)}`;
         renderAvatarEverywhere(newName);
         if (auth.currentUser) {
-          try { await updateProfile(auth.currentUser, { displayName: newName }); } catch {}
-          await window.syncUserStateToCloud?.({ displayName: newName, profilePrefs });
+          await updateProfile(auth.currentUser, { displayName: newName });
+          renderUserProfile(auth.currentUser);
+        } else if (navAccountBtn) {
+          navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${esc(newName)}`;
         }
-        setMessage("Profile saved.");
-        window.showToast?.(`Profile saved as ${newName}.`);
+        persistAllState(true);
+        setMessage("Profile display name and avatar saved!");
+        window.showToast?.("Profile updated!");
+      } catch (err) {
+        setMessage(friendlyError(err), true);
       } finally {
         setBtnBusy(submitBtn, false);
       }
     });
 
     sendVerificationBtn?.addEventListener("click", async () => {
-      if (!auth.currentUser || !checkMailCooldown()) return;
+      const user = auth.currentUser;
+      if (!user) return;
+      if (user.emailVerified) return setMessage("Your email is already verified.");
+      if (!checkMailCooldown()) return;
       setBtnBusy(sendVerificationBtn, true, "Sending…");
       try {
-        await sendEmailVerification(auth.currentUser);
+        await sendEmailVerification(user);
         startMailCooldown(60);
-        setMessage(`Verification email sent to ${auth.currentUser.email}. Check your inbox or Spam folder.`);
+        setMessage(`Verification email sent to ${user.email}. Check your inbox or Spam/Junk folder.`);
+        window.showToast?.("Verification email sent.");
       } catch (err) {
-        if (err?.code === "auth/too-many-requests") startMailCooldown(120);
+        if (err?.code === "auth/too-many-requests") startMailCooldown(90);
         setMessage(friendlyError(err), true);
       } finally {
         setBtnBusy(sendVerificationBtn, false);
-        if (auth.currentUser) renderUserProfile(auth.currentUser);
       }
     });
 
     refreshVerificationBtn?.addEventListener("click", async () => {
-      if (!auth.currentUser) return;
+      const user = auth.currentUser;
+      if (!user) return;
       setBtnBusy(refreshVerificationBtn, true, "…");
       try {
-        await auth.currentUser.reload();
+        await user.reload();
         renderUserProfile(auth.currentUser);
         setMessage(auth.currentUser.emailVerified
-          ? "Awesome—your email is verified!"
-          : "Not verified yet—tap the link in your email, then refresh again.");
+          ? "Email verified! Your account status is up to date."
+          : "Not verified yet—tap the link in your email (check Spam if needed), then refresh again.");
       } catch (err) {
         setMessage(friendlyError(err), true);
       } finally {
@@ -3540,39 +3737,51 @@
       }
     });
 
-    async function triggerPasswordReset(targetEmail, btnEl) {
-      if (!targetEmail || !targetEmail.includes("@")) {
-        return setMessage("Enter a valid email address first so we know where to send the reset link.", true);
+    async function handlePasswordReset(emailInput, btnEl) {
+      const email = (emailInput || auth.currentUser?.email || "").trim();
+      if (!email || !email.includes("@")) {
+        return setMessage("Enter your email address first, then tap Forgot Password?.", true);
       }
       if (!checkMailCooldown()) return;
       setBtnBusy(btnEl, true, "Sending…");
       try {
-        await sendPasswordResetEmail(auth, targetEmail);
+        await sendPasswordResetEmail(auth, email);
         startMailCooldown(60);
-        setMessage(`Password reset link sent to ${targetEmail}. Check your inbox or Spam/Junk folder.`);
+        setMessage(`Password reset link sent to ${email}. Check your inbox or Spam/Junk folder.`);
+        window.showToast?.("Password reset email sent.");
       } catch (err) {
-        if (err?.code === "auth/too-many-requests") startMailCooldown(120);
+        if (err?.code === "auth/too-many-requests") startMailCooldown(90);
         setMessage(friendlyError(err), true);
       } finally {
         setBtnBusy(btnEl, false);
       }
     }
-    resetPasswordBtn?.addEventListener("click", () => triggerPasswordReset(document.getElementById("loginEmail").value.trim(), resetPasswordBtn));
-    profileResetPasswordBtn?.addEventListener("click", () => triggerPasswordReset(auth.currentUser?.email || "", profileResetPasswordBtn));
+
+    resetPasswordBtn?.addEventListener("click", () => {
+      handlePasswordReset(document.getElementById("loginEmail").value, resetPasswordBtn);
+    });
+
+    profileResetPasswordBtn?.addEventListener("click", () => {
+      handlePasswordReset(auth.currentUser?.email, profileResetPasswordBtn);
+    });
 
     googleSignInBtn?.addEventListener("click", async () => {
       setBtnBusy(googleSignInBtn, true, "Connecting to Google…");
       try {
         await signInWithPopup(auth, googleProvider);
-        setMessage("Signed in with Google.");
+        setMessage("Signed in with Google!");
         window.showToast?.("Signed in with Google!");
       } catch (err) {
-        if (err?.code === "auth/popup-blocked") {
-          setMessage(friendlyError(err));
-          await signInWithRedirect(auth, googleProvider);
-          return;
+        if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+          setMessage("Redirecting to Google sign-in…");
+          try {
+            await signInWithRedirect(auth, googleProvider);
+          } catch (redErr) {
+            setMessage(friendlyError(redErr), true);
+          }
+        } else {
+          setMessage(friendlyError(err), true);
         }
-        setMessage(friendlyError(err), true);
       } finally {
         setBtnBusy(googleSignInBtn, false);
       }
@@ -3582,8 +3791,8 @@
       setBtnBusy(signOutBtn, true, "Signing out…");
       try {
         await signOut(auth);
-        setMessage("Signed out safely. Your local studio settings stay right here.");
-        window.showToast?.("You have been signed out.");
+        setMessage("Signed out.");
+        window.showToast?.("Signed out.");
       } catch (err) {
         setMessage(friendlyError(err), true);
       } finally {
@@ -3597,20 +3806,27 @@
         signedInAccountActions.hidden = false;
         renderUserProfile(user);
         await loadCloudUserState(user);
+        renderUserProfile(auth.currentUser || user);
       } else {
         authFormsPanel.hidden = false;
         signedInAccountActions.hidden = true;
-        const guestName = profilePrefs.displayName || "BlockPulse Learner";
-        document.getElementById("userDisplayName").textContent = guestName;
+        const localName = profilePrefs.displayName || "BlockPulse Learner";
+        document.getElementById("userDisplayName").textContent = localName;
         document.getElementById("userDisplayEmail").textContent = "Guest mode · Saved locally & synced when signed in";
+        document.getElementById("profileNameInput").value = profilePrefs.displayName || "";
         const badge = document.getElementById("userVerifiedBadge");
         if (badge) {
           badge.textContent = "Guest / Local";
           badge.style.color = "var(--muted)";
           badge.style.borderColor = "var(--line)";
         }
-        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person me-1"></i>Sign in`;
-        renderAvatarEverywhere(guestName);
+        document.getElementById("studioAccountSummary").textContent = "Sign in or save your profile to sync your Studio, lessons, watchlist, and journal across devices.";
+        if (navAccountBtn) {
+          navAccountBtn.innerHTML = profilePrefs.displayName
+            ? `<i class="bi bi-person-check me-1"></i>${esc(profilePrefs.displayName)}`
+            : `<i class="bi bi-person me-1"></i>Sign in`;
+        }
+        renderAvatarEverywhere(localName);
       }
     });
   </script>
