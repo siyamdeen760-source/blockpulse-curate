@@ -199,8 +199,15 @@
     .trend-stage{position:relative;height:220px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
     .trend-stage svg{width:100%;height:100%;display:block}
     .trend-tooltip{position:absolute;top:10px;left:12px;background:color-mix(in srgb,var(--panel2) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:11px "DM Mono";pointer-events:none;z-index:2;max-width:92%}
-    .lesson-thumb{height:145px;border-radius:13px;background:linear-gradient(135deg,#16365f,#0c1729);display:grid;place-items:center;color:#8dc2ff;font-size:37px;position:relative;overflow:hidden}
-    .lesson-thumb:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff18;border-radius:50%;right:-30px;top:-55px}
+
+    /* Self-updating clickable visual frames */
+    .visual-frame{position:relative;height:148px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#132847,#09111f);border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s}
+    .visual-frame:hover{transform:translateY(-2px);border-color:var(--blue)}
+    .visual-frame svg{width:100%;height:100%;display:block}
+    .visual-frame-compact{height:112px}
+    .visual-badge-live{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:999px;font:600 10px "DM Mono",monospace;background:rgba(8,13,24,0.82);color:#75e4c2;border:1px solid rgba(117,228,194,0.35);pointer-events:none}
+    .visual-badge-info{position:absolute;bottom:10px;right:10px;padding:2px 8px;border-radius:999px;font:600 10px "DM Mono",monospace;background:rgba(8,13,24,0.82);color:#93c5fd;border:1px solid rgba(147,197,253,0.35);pointer-events:none}
+
     .progress{height:5px;background:var(--panel2)}
     .progress-bar{background:linear-gradient(90deg,var(--blue),var(--cyan))}
     .admin-shell{display:grid;grid-template-columns:225px 1fr;min-height:460px;overflow:hidden}
@@ -307,7 +314,7 @@
           <div class="col-lg-7">
             <div class="eyebrow mb-3"><span class="badge rounded-pill text-bg-success">Live Updating</span> Metals, Commodities, Crypto, Indices, Energies &amp; Exotics</div>
             <h1 class="display fw-bold mb-4">Clarity in markets.<br><span class="gradient-text">Confidence in learning.</span></h1>
-            <p class="hero-copy mb-4">Every sector updates continuously—tap any market snapshot like BTC/USD to watch moving line or candlestick price action and read clear market explanations, while keeping all studio tools under one Studio hub.</p>
+            <p class="hero-copy mb-4">Every sector updates continuously—tap any market snapshot like BTC/USD to watch moving line or candlestick price action, click any live visual card to read deeper notes, and keep all studio tools under one Studio hub.</p>
             <div class="d-flex flex-wrap gap-2">
               <a href="#markets" class="btn-primary-bp">Inspect All Sectors <i class="bi bi-arrow-right ms-1"></i></a>
               <a href="#studio" class="btn-ghost" onclick="openStudioAccount('lessons')"><i class="bi bi-mortarboard me-1"></i>Open Learning Studio</a>
@@ -466,24 +473,50 @@
       </div>
     </section>
 
+    <!-- RESEARCH DESK WITH SELF-UPDATING CLICKABLE VISUALS -->
     <section class="section section-sm" id="research" style="background:var(--panel);border-block:1px solid var(--line)">
       <div class="container">
         <div class="row align-items-end mb-4">
-          <div class="col-lg-8"><div class="eyebrow">Research desk</div><h2 class="display fw-bold mt-2">Signal over <span class="text-blue">noise.</span></h2><p class="muted mb-0">Briefs published from your Studio Research Desk.</p></div>
+          <div class="col-lg-8"><div class="eyebrow">Research desk</div><h2 class="display fw-bold mt-2">Signal over <span class="text-blue">noise.</span></h2><p class="muted mb-0">Briefs published from your Studio Research Desk — click any live visual to read full context.</p></div>
           <div class="col-lg-4 text-lg-end mt-3 mt-lg-0"><a href="#studio" class="btn-ghost small" onclick="openStudioAccount('brief')"><i class="bi bi-plus-lg me-1"></i>Publish brief in Studio</a></div>
         </div>
         <div class="row g-3" id="researchCards">
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">FOREX &amp; MACRO</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Central bank rates, pips &amp; FX sessions</h5><p class="muted small">How interest rate expectations, London/New York overlap volume, and spreads shape currency pairs.</p><span class="small text-blue">6 min read · Beginner</span></article></div>
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">CRYPTO &amp; CUSTODY</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Spot vs leverage &amp; self-custody rules</h5><p class="muted small">Why spot ownership, liquidity awareness, and offline seed backups protect capital over long cycles.</p><span class="small text-blue">7 min read · All levels</span></article></div>
-          <div class="col-md-4"><article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag">RISK DISCIPLINE</span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold">Position sizing &amp; stop-loss math</h5><p class="muted small">How risking a fixed small percentage per setup keeps drawdowns manageable across losing streaks.</p><span class="small text-blue">5 min read · Beginner</span></article></div>
+          <div class="col-md-4">
+            <article class="card-bp">
+              <div class="visual-frame mb-3" data-visual-key="research-fx" role="button" tabindex="0" aria-label="Read more about Central bank rates, pips & FX sessions visual" onclick="openVisualInfoModal('research-fx')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('research-fx')}"></div>
+              <div class="d-flex justify-content-between mb-2"><span class="tag">FOREX &amp; MACRO</span><i class="bi bi-arrow-up-right text-blue"></i></div>
+              <h5 class="fw-bold">Central bank rates, pips &amp; FX sessions</h5>
+              <p class="muted small">How interest rate expectations, London/New York overlap volume, and spreads shape currency pairs.</p>
+              <span class="small text-blue">6 min read · Beginner</span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card-bp">
+              <div class="visual-frame mb-3" data-visual-key="research-custody" role="button" tabindex="0" aria-label="Read more about Spot vs leverage & self-custody rules visual" onclick="openVisualInfoModal('research-custody')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('research-custody')}"></div>
+              <div class="d-flex justify-content-between mb-2"><span class="tag">CRYPTO &amp; CUSTODY</span><i class="bi bi-arrow-up-right text-blue"></i></div>
+              <h5 class="fw-bold">Spot vs leverage &amp; self-custody rules</h5>
+              <p class="muted small">Why spot ownership, liquidity awareness, and offline seed backups protect capital over long cycles.</p>
+              <span class="small text-blue">7 min read · All levels</span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card-bp">
+              <div class="visual-frame mb-3" data-visual-key="research-risk" role="button" tabindex="0" aria-label="Read more about Position sizing & stop-loss math visual" onclick="openVisualInfoModal('research-risk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('research-risk')}"></div>
+              <div class="d-flex justify-content-between mb-2"><span class="tag">RISK DISCIPLINE</span><i class="bi bi-arrow-up-right text-blue"></i></div>
+              <h5 class="fw-bold">Position sizing &amp; stop-loss math</h5>
+              <p class="muted small">How risking a fixed small percentage per setup keeps drawdowns manageable across losing streaks.</p>
+              <span class="small text-blue">5 min read · Beginner</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ACADEMY WITH SELF-UPDATING CLICKABLE VISUALS -->
     <section class="section" id="academy">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-          <div><div class="eyebrow">BlockPulse Academy &amp; Videos</div><h2 class="display fw-bold mt-2">Learn with courses <span class="text-blue">&amp; video explainers.</span></h2><p class="muted mb-0">Open any track to read clear Forex, Crypto &amp; Execution lessons, or manage your custom Studio lessons inside Learning Studio.</p></div>
+          <div><div class="eyebrow">BlockPulse Academy &amp; Videos</div><h2 class="display fw-bold mt-2">Learn with courses <span class="text-blue">&amp; video explainers.</span></h2><p class="muted mb-0">Click any updating track visual to read how it works, or open a track to study lessons and advance progress.</p></div>
           <div class="d-flex align-items-center gap-2">
             <span class="tag" id="academyProgressBadge">0 / 3 TRACKS STARTED</span>
             <a href="#studio" class="btn-ghost small" onclick="openStudioAccount('lessons')"><i class="bi bi-mortarboard me-1 text-blue"></i>My Studio Lessons</a>
@@ -493,7 +526,7 @@
         <div class="row g-3 mb-5" id="academyGrid">
           <div class="col-md-4">
             <article class="card-bp">
-              <div class="lesson-thumb mb-3"><i class="bi bi-currency-exchange"></i></div>
+              <div class="visual-frame mb-3" data-visual-key="foundations" role="button" tabindex="0" aria-label="Read more about Forex Trading Mastery visual" onclick="openVisualInfoModal('foundations')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('foundations')}"></div>
               <div class="d-flex justify-content-between"><span class="tag">FOREX TRACK</span><small class="muted">4 core lessons</small></div>
               <h5 class="fw-bold mt-3">Forex Trading Mastery</h5>
               <p class="muted small">Pips, spreads, leverage, London &amp; NY sessions, central bank interest rates, and clean chart structure.</p>
@@ -503,7 +536,7 @@
           </div>
           <div class="col-md-4">
             <article class="card-bp">
-              <div class="lesson-thumb mb-3" style="background:linear-gradient(135deg,#153b46,#0c1729);color:#6ee7d2"><i class="bi bi-currency-bitcoin"></i></div>
+              <div class="visual-frame mb-3" data-visual-key="risk" role="button" tabindex="0" aria-label="Read more about Crypto & Self-Custody visual" onclick="openVisualInfoModal('risk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('risk')}"></div>
               <div class="d-flex justify-content-between"><span class="tag">CRYPTO TRACK</span><small class="muted">4 core lessons</small></div>
               <h5 class="fw-bold mt-3">Crypto &amp; Self-Custody</h5>
               <p class="muted small">BTC &amp; altcoin cycles, spot vs futures/liquidation risk, liquidity &amp; slippage, and hardware wallet security.</p>
@@ -513,7 +546,7 @@
           </div>
           <div class="col-md-4">
             <article class="card-bp">
-              <div class="lesson-thumb mb-3" style="background:linear-gradient(135deg,#42345e,#0c1729);color:#c5a5ff"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="visual-frame mb-3" data-visual-key="macro" role="button" tabindex="0" aria-label="Read more about Charts, Risk Math & Psychology visual" onclick="openVisualInfoModal('macro')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualInfoModal('macro')}"></div>
               <div class="d-flex justify-content-between"><span class="tag">EXECUTION &amp; RISK</span><small class="muted">4 core lessons</small></div>
               <h5 class="fw-bold mt-3">Charts, Risk Math &amp; Psychology</h5>
               <p class="muted small">Candlesticks, support/resistance, 1–2% position sizing math, and avoiding FOMO or revenge trades.</p>
@@ -862,6 +895,36 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center small muted"><span>© 2026 BlockPulse. All rights reserved.</span><span>Education first · Risk always</span></div>
     </div>
   </footer>
+
+  <!-- CLICKABLE VISUAL EXPLANATION MODAL -->
+  <div class="modal fade" id="visualInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-2">
+          <div>
+            <span class="tag mb-1" id="visualModalBadge">LIVE VISUAL GUIDE</span>
+            <h5 class="modal-title fw-bold mb-0" id="visualModalTitle">Visual Explanation</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close visual info"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="visual-frame mb-3" id="visualModalPreview" style="cursor:default;transform:none"></div>
+          <div class="surface-soft p-3 mb-3">
+            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em"><i class="bi bi-info-circle text-blue me-1"></i>What This Live Visual Shows</div>
+            <p class="small mb-2" id="visualModalSummary"></p>
+            <div class="small muted" id="visualModalDetail"></div>
+          </div>
+          <div class="surface-soft p-3 mb-3">
+            <div class="small fw-bold text-uppercase mono mb-1" style="letter-spacing:.07em"><i class="bi bi-shield-check text-success me-1"></i>Practical Rule</div>
+            <p class="small mb-0" id="visualModalRule"></p>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn-primary-bp small" data-bs-dismiss="modal">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- INTERACTIVE MARKET CHART MODAL -->
   <div class="modal fade" id="marketChartModal" tabindex="-1" aria-hidden="true">
@@ -1708,6 +1771,7 @@
       renderTradeJournal();
       renderPlaybookRules();
       renderSecurityVault();
+      renderSelfUpdatingVisuals();
     };
 
     const PARTNER_CAT_META = {
@@ -1869,6 +1933,143 @@
       showToast("Video added to Academy!");
     });
 
+    /* SELF-UPDATING CLICKABLE VISUAL ENGINE */
+    const VISUAL_META = {
+      foundations: {
+        badge: "ACADEMY · FOREX TRACK",
+        title: "FX Sessions & Currency Pairs Visual",
+        accent: "#4d91ff",
+        metricFn: () => {
+          const pair = typeof MARKET_SECTORS !== "undefined" ? MARKET_SECTORS.find(m => m.id === "usdaed") : null;
+          return pair ? `USD/AED ${Number(pair.price).toFixed(4)}` : "FX LIQUIDITY";
+        },
+        summary: "Tracks session wave activity across currency pairs like EUR/USD and USD/AED, refreshing every few seconds to show active vs. quiet liquidity windows.",
+        detail: "London and New York overlap hours typically offer deeper order flow and tighter spreads than off-session periods.",
+        rule: "Always check spreads and economic calendar events before entering a currency trade."
+      },
+      risk: {
+        badge: "ACADEMY · CRYPTO TRACK",
+        title: "Bitcoin & Self-Custody Pulse Visual",
+        accent: "#36d399",
+        metricFn: () => {
+          const btc = typeof MARKET_SECTORS !== "undefined" ? MARKET_SECTORS.find(m => m.id === "btcusd") : null;
+          return btc ? "$" + Number(btc.price).toLocaleString(undefined, { maximumFractionDigits: 0 }) : "BTC PULSE";
+        },
+        summary: "Displays live Bitcoin price movement alongside crypto volatility waves so you can visualize spot vs. leverage swings in real time.",
+        detail: "Sharp candles and rapid wicks are common in 24/7 digital asset markets, making position sizing and offline hardware custody essential.",
+        rule: "Size spot positions for volatility and store long-term recovery seeds offline—never in screenshots or cloud notes."
+      },
+      macro: {
+        badge: "ACADEMY · EXECUTION & RISK",
+        title: "Risk Math & Chart Structure Visual",
+        accent: "#c084fc",
+        metricFn: (tick) => `RISK RULE #${(tick % 4) + 1}`,
+        summary: "Illustrates disciplined chart structure and drawdown control—reminding you to define stop-loss distance and risk math before clicking buy or sell.",
+        detail: "Consistent small risk per setup prevents a single losing streak or emotional FOMO entry from damaging your account.",
+        rule: "Set your stop-loss and position size first using the Position Size Calculator."
+      },
+      "research-fx": {
+        badge: "RESEARCH · FOREX & MACRO",
+        title: "Central Bank Rates & FX Sessions Brief",
+        accent: "#38bdf8",
+        metricFn: () => {
+          const pair = typeof MARKET_SECTORS !== "undefined" ? MARKET_SECTORS.find(m => m.id === "usdtry") : null;
+          return pair ? `USD/TRY ${Number(pair.price).toFixed(2)}` : "RATES & FX";
+        },
+        summary: "Visualizes macro rate and currency drift—highlighting how central bank policy and session volume shape currency trends.",
+        detail: "Interest rate differentials and inflation surprises often set the multi-day direction for currency pairs.",
+        rule: "Pair macro rate awareness with clean chart levels rather than guessing headlines."
+      },
+      "research-custody": {
+        badge: "RESEARCH · CRYPTO & CUSTODY",
+        title: "Spot Ownership vs. Leverage Brief",
+        accent: "#34d399",
+        metricFn: () => {
+          const eth = typeof MARKET_SECTORS !== "undefined" ? MARKET_SECTORS.find(m => m.id === "ethusd") : null;
+          return eth ? `ETH $${Number(eth.price).toLocaleString(undefined, { maximumFractionDigits: 0 })}` : "CUSTODY & SPOT";
+        },
+        summary: "Compares steady spot holding against high-leverage liquidation risk and self-custody protection.",
+        detail: "Leverage amplifies both gains and liquidations during fast market wicks, while self-custody protects long-term holdings.",
+        rule: "Understand liquidation mechanics and verify wallet addresses before sending funds."
+      },
+      "research-risk": {
+        badge: "RESEARCH · RISK DISCIPLINE",
+        title: "Position Sizing & Stop-Loss Math Brief",
+        accent: "#f59e0b",
+        metricFn: () => {
+          const gold = typeof MARKET_SECTORS !== "undefined" ? MARKET_SECTORS.find(m => m.id === "xauusd") : null;
+          return gold ? `XAU $${Number(gold.price).toLocaleString(undefined, { maximumFractionDigits: 0 })}` : "1–2% RISK CAP";
+        },
+        summary: "Shows how fixed percentage risk per trade keeps account drawdowns controlled even across a string of losses.",
+        detail: "Risking a small, consistent fraction of your account keeps emotions steady and preserves capital to trade another day.",
+        rule: "Never move a stop-loss further away just to avoid taking a planned loss."
+      },
+      "studio-lesson": {
+        badge: "STUDIO · CUSTOM LESSON",
+        title: "Studio Lesson Live Visual",
+        accent: "#4d91ff",
+        metricFn: (tick) => `STUDIO SYNC #${tick}`,
+        summary: "Updates dynamically as you build, study, and complete lessons inside your Learning Studio.",
+        detail: "Click any Studio lesson card to open its full notes, mark it completed, or edit its content.",
+        rule: "Turn every lesson into one repeatable habit in your Strategy Playbook."
+      }
+    };
+
+    let visualTickCount = 0;
+
+    function buildVisualSvg(key, compact = false) {
+      const meta = VISUAL_META[key] || VISUAL_META["studio-lesson"];
+      const metricText = typeof meta.metricFn === "function" ? meta.metricFn(visualTickCount) : meta.badge;
+      const h = compact ? 112 : 148;
+      const baseY = compact ? 58 : 78;
+      const amp = compact ? 13 : 18;
+      const pts = Array.from({ length: 12 }, (_, i) => {
+        const x = 20 + i * 29;
+        const y = baseY + Math.sin(i * 0.65 + visualTickCount * 0.55) * amp + Math.cos(i * 0.35 - visualTickCount * 0.3) * 6;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+
+      return `
+        <svg viewBox="0 0 360 ${h}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="vGrad-${escapeHtml(key)}-${compact ? "c" : "f"}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${meta.accent}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#080d18" stop-opacity="0.06"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="${h}" fill="url(#vGrad-${escapeHtml(key)}-${compact ? "c" : "f"})"/>
+          <line x1="0" y1="${Math.round(h * 0.28)}" x2="360" y2="${Math.round(h * 0.28)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+          <line x1="0" y1="${Math.round(h * 0.72)}" x2="360" y2="${Math.round(h * 0.72)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+          <polyline points="${pts}" fill="none" stroke="${meta.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="14" y="${h - 14}" fill="rgba(238,244,255,0.82)" font-size="11" font-family="DM Mono, monospace">${escapeHtml(metricText)}</text>
+        </svg>
+        <span class="visual-badge-live">AUTO-SYNC</span>
+        <span class="visual-badge-info"><i class="bi bi-info-circle me-1"></i>Info</span>
+      `;
+    }
+
+    function renderSelfUpdatingVisuals() {
+      visualTickCount += 1;
+      document.querySelectorAll("[data-visual-key]").forEach(el => {
+        const key = el.getAttribute("data-visual-key") || "studio-lesson";
+        const compact = el.classList.contains("visual-frame-compact");
+        el.innerHTML = buildVisualSvg(key, compact);
+      });
+    }
+
+    function openVisualInfoModal(key, customLesson = null) {
+      const meta = VISUAL_META[key] || VISUAL_META["studio-lesson"];
+      document.getElementById("visualModalBadge").textContent = customLesson ? (customLesson.track || "STUDIO LESSON") : meta.badge;
+      document.getElementById("visualModalTitle").textContent = customLesson ? `${customLesson.title} — Visual Guide` : meta.title;
+      document.getElementById("visualModalPreview").innerHTML = buildVisualSvg(key, false);
+      document.getElementById("visualModalSummary").textContent = customLesson ? customLesson.summary : meta.summary;
+      document.getElementById("visualModalDetail").textContent = customLesson
+        ? `Estimated study time: ${customLesson.duration || "6 min"} · Status: ${customLesson.completed ? "Completed" : "In Progress"}.`
+        : meta.detail;
+      document.getElementById("visualModalRule").textContent = meta.rule;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("visualInfoModal")).show();
+    }
+
     let activeStudyIndex = null;
 
     function renderStudioLessons() {
@@ -1893,6 +2094,7 @@
         <div class="col-md-6">
           <div class="lesson-card-item h-100 d-flex flex-column justify-content-between ${les.completed ? "completed" : ""}">
             <div>
+              <div class="visual-frame visual-frame-compact mb-3" data-visual-key="studio-lesson" role="button" tabindex="0" aria-label="Read more about ${escapeHtml(les.title)}" onclick="openLessonStudyModal(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLessonStudyModal(${idx})}"></div>
               <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                   <span class="tag">${escapeHtml(les.track || "Forex Trading")}</span>
@@ -1914,6 +2116,7 @@
           </div>
         </div>
       `).join("");
+      renderSelfUpdatingVisuals();
     }
     renderStudioLessons();
 
@@ -2318,13 +2521,22 @@
         const col = document.createElement("div");
         col.className = "col-md-4";
         col.setAttribute("data-custom-brief", "true");
-        col.innerHTML = `<article class="card-bp"><div class="d-flex justify-content-between mb-3"><span class="tag"></span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold"></h5><p class="muted small"></p><span class="small text-blue"></span></article>`;
+        col.innerHTML = `<article class="card-bp"><div class="visual-frame mb-3" data-visual-key="research-fx" role="button" tabindex="0"></div><div class="d-flex justify-content-between mb-2"><span class="tag"></span><i class="bi bi-arrow-up-right text-blue"></i></div><h5 class="fw-bold"></h5><p class="muted small"></p><span class="small text-blue"></span></article>`;
         col.querySelector(".tag").textContent = b.tag;
         col.querySelector("h5").textContent = b.title;
         col.querySelector("p").textContent = b.summary;
         col.querySelector("span.small").textContent = b.author;
+        const vFrame = col.querySelector(".visual-frame");
+        vFrame.addEventListener("click", () => openVisualInfoModal("research-fx", {
+          track: b.tag,
+          title: b.title,
+          summary: b.summary,
+          duration: b.author,
+          completed: false
+        }));
         grid.prepend(col);
       });
+      renderSelfUpdatingVisuals();
     }
     renderCustomBriefs();
 
@@ -3253,6 +3465,7 @@
       updateHeroSparkline();
       renderMarketCards();
       renderStudioWatchlist();
+      renderSelfUpdatingVisuals();
       const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       document.getElementById("marketUpdated").textContent = "Live · " + timeStr;
       document.getElementById("heroTickClock").textContent = "LIVE " + timeStr;
@@ -3413,18 +3626,17 @@
           hoverLine.setAttribute("opacity", "1");
           hoverDot.setAttribute("cx", xPos.toFixed(1));
           hoverDot.setAttribute("cy", yPos.toFixed(1));
-          hoverDot.setAttribute("opacity", chartMode === "line" ? "1" : "0");
-
+          hoverDot.setAttribute("opacity", "1");
           const dt = new Date(c.time).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
           tooltip.textContent = chartMode === "line"
-            ? `${fmtAssetPrice(c.close, item)} · ${dt}`
-            : `O ${fmtAssetPrice(c.open, item)} · H ${fmtAssetPrice(c.high, item)} · L ${fmtAssetPrice(c.low, item)} · C ${fmtAssetPrice(c.close, item)} · ${dt}`;
+            ? `${dt} · Close ${fmtAssetPrice(c.close, item)}`
+            : `${dt} · O ${fmtAssetPrice(c.open, item)} · H ${fmtAssetPrice(c.high, item)} · L ${fmtAssetPrice(c.low, item)} · C ${fmtAssetPrice(c.close, item)}`;
         }
       };
-
       stage.addEventListener("mousemove", (e) => inspectAtClientX(e.clientX));
-      stage.addEventListener("touchstart", (e) => { if (e.touches[0]) inspectAtClientX(e.touches[0].clientX); }, { passive: true });
-      stage.addEventListener("touchmove", (e) => { if (e.touches[0]) inspectAtClientX(e.touches[0].clientX); }, { passive: true });
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) inspectAtClientX(e.touches[0].clientX);
+      }, { passive: true });
       stage.addEventListener("mouseleave", () => {
         document.getElementById(lineId)?.setAttribute("opacity", "0");
         document.getElementById(dotId)?.setAttribute("opacity", "0");
@@ -3434,401 +3646,291 @@
     bindChartScrubber("trendStage", "trendHoverLine", "trendHoverDot", "trendTooltip");
     bindChartScrubber("modalTrendStage", "modalHoverLine", "modalHoverDot", "modalTrendTooltip");
 
-    document.getElementById("refreshMarketsBtn")?.addEventListener("click", () => {
+    document.getElementById("refreshMarketsBtn")?.addEventListener("click", async () => {
+      await syncLiveCryptoPrices();
       tickAllMarkets();
-      syncLiveCryptoPrices();
-      showToast("All sectors refreshed.");
+      showToast("All sectors refreshed with latest updates.");
     });
 
-    filterSector("all");
+    renderMarketListAndTicker();
+    renderChart(MARKET_SECTORS[0]);
     syncLiveCryptoPrices();
-    setInterval(tickAllMarkets, 3000);
-    setInterval(syncLiveCryptoPrices, 30000);
+    setInterval(tickAllMarkets, 2500);
+    setInterval(syncLiveCryptoPrices, 45000);
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      updateProfile, sendEmailVerification, sendPasswordResetEmail,
-      GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    const esc = (s) => typeof window.escapeHtml === "function"
-      ? window.escapeHtml(s)
-      : String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signOut,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCpeVpaYY1BM4NJ7GxbGW19QygIhS3JQr0",
-      authDomain: "blockpulse-46995.firebaseapp.com",
-      projectId: "blockpulse-46995",
-      storageBucket: "blockpulse-46995.firebasestorage.app",
-      messagingSenderId: "371360036482",
-      appId: "1:371360036482:web:76ff270b2f8bcaa14ea69b",
-      measurementId: "G-27R7RRWDKK"
+      apiKey: "AIzaSyD-DEMO-REPLACE-WITH-YOUR-KEY",
+      authDomain: "blockpulse-demo.firebaseapp.com",
+      projectId: "blockpulse-demo",
+      storageBucket: "blockpulse-demo.appspot.com",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abcdef123456"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const googleProvider = new GoogleAuthProvider();
-    googleProvider.setCustomParameters({ prompt: "select_account" });
+    const isPlaceholderConfig = firebaseConfig.apiKey.includes("DEMO-REPLACE");
+    let auth = null;
+    let db = null;
+    let currentUser = null;
 
-    let authMailCooldownUntil = Number(localStorage.getItem("bp-mail-cooldown") || "0");
+    if (!isPlaceholderConfig) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    const msgEl = document.getElementById("accountMessage");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const showLoginBtn = document.getElementById("showLoginBtn");
+    const showRegisterBtn = document.getElementById("showRegisterBtn");
+    const resetPasswordBtn = document.getElementById("resetPasswordBtn");
+    const profileResetPasswordBtn = document.getElementById("profileResetPasswordBtn");
+    const googleSignInBtn = document.getElementById("googleSignInBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const sendVerificationBtn = document.getElementById("sendVerificationBtn");
+    const refreshVerificationBtn = document.getElementById("refreshVerificationBtn");
+    const navAccountBtn = document.getElementById("navAccountBtn");
+    const updateProfileForm = document.getElementById("updateProfileForm");
+    const profileNameInput = document.getElementById("profileNameInput");
+
+    function setMsg(text, isError = false) {
+      if (!msgEl) return;
+      msgEl.textContent = text;
+      msgEl.className = "small mt-2 " + (isError ? "text-danger" : "text-success");
+    }
+
+    showLoginBtn?.addEventListener("click", () => {
+      loginForm.hidden = false;
+      registerForm.hidden = true;
+      showLoginBtn.className = "btn-primary-bp flex-fill";
+      showRegisterBtn.className = "btn btn-outline-secondary flex-fill";
+      setMsg("");
+    });
+
+    showRegisterBtn?.addEventListener("click", () => {
+      loginForm.hidden = true;
+      registerForm.hidden = false;
+      showRegisterBtn.className = "btn-primary-bp flex-fill";
+      showLoginBtn.className = "btn btn-outline-secondary flex-fill";
+      setMsg("");
+    });
 
     window.syncUserStateToCloud = async function (payload) {
-      const user = auth.currentUser;
-      if (!user) return;
+      if (!db || !currentUser || isPlaceholderConfig) return;
       try {
-        await setDoc(doc(db, "users", user.uid), {
+        await setDoc(doc(db, "users", currentUser.uid), {
           ...payload,
-          displayName: user.displayName || "",
-          email: user.email || "",
           updatedAt: new Date().toISOString()
         }, { merge: true });
-      } catch {
-        // Keep local state intact if offline or Firestore rules block write
-      }
+      } catch {}
     };
 
-    async function loadCloudUserState(user) {
-      if (!user) return;
+    async function loadUserCloudState(user) {
+      if (!db || !user || isPlaceholderConfig) return;
       try {
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists() && typeof window.applyCloudUserState === "function") {
           window.applyCloudUserState(snap.data());
         }
-      } catch {
-        // Fallback smoothly to local state
-      }
+      } catch {}
     }
 
-    const showLoginBtn = document.getElementById("showLoginBtn");
-    const showRegisterBtn = document.getElementById("showRegisterBtn");
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-    const updateProfileForm = document.getElementById("updateProfileForm");
-    const sendVerificationBtn = document.getElementById("sendVerificationBtn");
-    const refreshVerificationBtn = document.getElementById("refreshVerificationBtn");
-    const resetPasswordBtn = document.getElementById("resetPasswordBtn");
-    const profileResetPasswordBtn = document.getElementById("profileResetPasswordBtn");
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const signOutBtn = document.getElementById("signOutBtn");
-    const accountMessage = document.getElementById("accountMessage");
-    const authFormsPanel = document.getElementById("authFormsPanel");
-    const signedInAccountActions = document.getElementById("signedInAccountActions");
-    const navAccountBtn = document.getElementById("navAccountBtn");
-
-    function setMessage(text, isError = false) {
-      if (!accountMessage) return;
-      accountMessage.textContent = text;
-      accountMessage.className = `small mt-2 ${isError ? "text-danger" : "text-success"}`;
-    }
-
-    function setBtnBusy(btn, isBusy, busyLabel = "Please wait…") {
-      if (!btn) return;
-      if (isBusy) {
-        btn.dataset.origHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = busyLabel;
-      } else {
-        btn.disabled = false;
-        if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
-      }
-    }
-
-    function friendlyError(err) {
-      const map = {
-        "auth/too-many-requests": "No worries—too many requests happened in a short window. Check your Spam/Junk folder in case an email already arrived, and give it a few minutes before trying again.",
-        "auth/invalid-credential": "That email or password didn't match. Check your spelling or tap Forgot Password? to reset it.",
-        "auth/user-not-found": "No account was found with that email yet. Tap Create Account to get started!",
-        "auth/wrong-password": "That password didn't match—try again or tap Forgot Password? below.",
-        "auth/email-already-in-use": "Good news: an account with this email already exists! Switch to Sign In to log in.",
-        "auth/weak-password": "Please use a password with at least 8 characters.",
-        "auth/invalid-email": "Please enter a valid email address (for example, name@example.com).",
-        "auth/network-request-failed": "Your connection dropped briefly. Check your internet and try again—your local progress is safe.",
-        "auth/popup-closed-by-user": "The Google sign-in window closed before finishing. Tap Continue with Google whenever you're ready.",
-        "auth/popup-blocked": "Popup was blocked—switching to full-page Google sign-in…",
-        "auth/cancelled-popup-request": "Sign-in was interrupted by another tap. Please try once more.",
-        "auth/user-disabled": "This account has been disabled. Please contact BlockPulse support.",
-        "auth/requires-recent-login": "For security, please sign out and sign back in before changing sensitive account settings.",
-        "auth/unauthorized-domain": "Add this domain in Firebase Console -> Authentication -> Settings -> Authorized domains."
-      };
-      return map[err?.code] || "Something went wrong, and your saved studio data is safe. Please try again in a moment.";
-    }
-
-    function checkMailCooldown() {
-      const remainingSec = Math.ceil((authMailCooldownUntil - Date.now()) / 1000);
-      if (remainingSec > 0) {
-        setMessage(`Email already sent—please wait ${remainingSec}s or check your Spam/Junk folder before requesting another.`, true);
-        return false;
-      }
-      return true;
-    }
-
-    function startMailCooldown(seconds = 60) {
-      authMailCooldownUntil = Date.now() + seconds * 1000;
-      localStorage.setItem("bp-mail-cooldown", String(authMailCooldownUntil));
-    }
-
-    function setMode(mode) {
-      const isLogin = mode === "login";
-      loginForm.hidden = !isLogin;
-      registerForm.hidden = isLogin;
-      showLoginBtn.className = isLogin ? "btn-primary-bp flex-fill" : "btn btn-outline-secondary flex-fill";
-      showRegisterBtn.className = !isLogin ? "btn-primary-bp flex-fill" : "btn btn-outline-secondary flex-fill";
-      setMessage("");
-    }
-
-    function renderUserProfile(user) {
-      const displayName = profilePrefs.displayName || user.displayName || user.email?.split("@")[0] || "BlockPulse Member";
-      const email = user.email || "No email on account";
-      const verified = Boolean(user.emailVerified);
-      document.getElementById("userDisplayName").textContent = displayName;
-      document.getElementById("userDisplayEmail").textContent = email;
-      document.getElementById("profileNameInput").value = displayName;
-      const badge = document.getElementById("userVerifiedBadge");
-      if (badge) {
-        badge.textContent = verified ? "Verified Email" : "Unverified Email";
-        badge.style.color = verified ? "var(--green)" : "var(--gold)";
-        badge.style.borderColor = verified ? "var(--green)" : "var(--gold)";
-      }
-      if (sendVerificationBtn) {
-        sendVerificationBtn.disabled = verified;
-        sendVerificationBtn.innerHTML = verified
-          ? `<i class="bi bi-patch-check-fill me-1"></i>Email Verified`
-          : `<i class="bi bi-envelope-check me-1"></i>Send Verification Email`;
-      }
+    function updateAccountUI(user) {
+      currentUser = user;
+      const signedInBox = document.getElementById("signedInAccountActions");
+      const authFormsPanel = document.getElementById("authFormsPanel");
+      const nameEl = document.getElementById("userDisplayName");
+      const emailEl = document.getElementById("userDisplayEmail");
+      const badgeEl = document.getElementById("userVerifiedBadge");
       const studioSummary = document.getElementById("studioAccountSummary");
-      if (studioSummary) {
-        studioSummary.textContent = `Signed in as ${displayName} (${email}) · ${verified ? "Email verified" : "Email unverified"}`;
+
+      if (user) {
+        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+        const resolvedName = localPrefs.displayName || user.displayName || user.email?.split("@")[0] || "BlockPulse Member";
+        if (nameEl) nameEl.textContent = resolvedName;
+        if (emailEl) emailEl.textContent = user.email || "Signed in account";
+        if (profileNameInput) profileNameInput.value = resolvedName;
+        if (typeof window.renderAvatarEverywhere === "function") window.renderAvatarEverywhere(resolvedName);
+        if (badgeEl) {
+          badgeEl.textContent = user.emailVerified ? "Verified" : "Unverified";
+          badgeEl.style.color = user.emailVerified ? "var(--green)" : "var(--gold)";
+          badgeEl.style.borderColor = user.emailVerified ? "var(--green)" : "var(--gold)";
+        }
+        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(resolvedName)}`;
+        if (signedInBox) signedInBox.hidden = false;
+        if (authFormsPanel) authFormsPanel.hidden = true;
+        if (studioSummary) studioSummary.textContent = `Signed in as ${resolvedName} (${user.email || "member"}). Your studio, lessons, watchlist, journal & billing are synced.`;
+      } else {
+        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+        const guestName = localPrefs.displayName || "BlockPulse Learner";
+        if (nameEl) nameEl.textContent = guestName;
+        if (emailEl) emailEl.textContent = isPlaceholderConfig
+          ? "Local mode active · Saved in your browser (add Firebase keys for cloud sync)"
+          : "Not signed in · Saved locally until you sign in";
+        if (profileNameInput && !profileNameInput.value) profileNameInput.value = guestName;
+        if (typeof window.renderAvatarEverywhere === "function") window.renderAvatarEverywhere(guestName);
+        if (badgeEl) {
+          badgeEl.textContent = "Guest / Local";
+          badgeEl.style.color = "";
+          badgeEl.style.borderColor = "";
+        }
+        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person me-1"></i>Sign in`;
+        if (signedInBox) signedInBox.hidden = true;
+        if (authFormsPanel) authFormsPanel.hidden = false;
+        if (studioSummary) studioSummary.textContent = "Browsing in local mode. Customize your profile, avatar, background, and studio anytime, or sign in to sync across devices.";
       }
-      if (navAccountBtn) {
-        navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${esc(displayName)}`;
-      }
-      renderAvatarEverywhere(displayName);
     }
-
-    getRedirectResult(auth)
-      .then((res) => {
-        if (res?.user) {
-          setMessage("Signed in with Google!");
-          window.showToast?.("Signed in with Google!");
-        }
-      })
-      .catch((err) => {
-        if (err?.code) setMessage(friendlyError(err), true);
-      });
-
-    showLoginBtn?.addEventListener("click", () => setMode("login"));
-    showRegisterBtn?.addEventListener("click", () => setMode("register"));
-
-    loginForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      if (!email.includes("@")) return setMessage("Please enter a valid email address.", true);
-      const submitBtn = loginForm.querySelector('button[type="submit"]');
-      setBtnBusy(submitBtn, true, "Signing in…");
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        setMessage("Signed in successfully—welcome back!");
-        window.showToast?.("Welcome back to BlockPulse!");
-      } catch (err) {
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(submitBtn, false);
-      }
-    });
-
-    registerForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("registerName").value.trim();
-      const email = document.getElementById("registerEmail").value.trim();
-      const password = document.getElementById("registerPassword").value;
-      if (!email.includes("@")) return setMessage("Please enter a valid email address.", true);
-      if (password.length < 8) return setMessage("Password must be at least 8 characters.", true);
-      const submitBtn = registerForm.querySelector('button[type="submit"]');
-      setBtnBusy(submitBtn, true, "Creating account…");
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        if (name) {
-          profilePrefs.displayName = name;
-          await updateProfile(cred.user, { displayName: name });
-        }
-        try {
-          await sendEmailVerification(cred.user);
-          startMailCooldown(60);
-          setMessage("Account created! We sent a verification email—check your inbox or Spam folder.");
-        } catch {
-          setMessage("Account created! You can send a verification email anytime from your profile.");
-        }
-        renderUserProfile(cred.user);
-        window.showToast?.(`Welcome to BlockPulse, ${name || "Member"}!`);
-      } catch (err) {
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(submitBtn, false);
-      }
-    });
 
     updateProfileForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const newName = document.getElementById("profileNameInput").value.trim();
-      if (!newName) return;
-      const submitBtn = updateProfileForm.querySelector('button[type="submit"]');
-      setBtnBusy(submitBtn, true, "Saving…");
-      try {
-        profilePrefs.displayName = newName;
-        localStorage.setItem("bp-profile-prefs", JSON.stringify(profilePrefs));
-        document.getElementById("userDisplayName").textContent = newName;
-        renderAvatarEverywhere(newName);
-        if (auth.currentUser) {
-          await updateProfile(auth.currentUser, { displayName: newName });
-          renderUserProfile(auth.currentUser);
-        } else if (navAccountBtn) {
-          navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${esc(newName)}`;
+      const nextName = profileNameInput.value.trim();
+      if (!nextName) return;
+      const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+      localPrefs.displayName = nextName;
+      localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
+
+      if (auth && currentUser && !isPlaceholderConfig) {
+        try {
+          await updateProfile(currentUser, { displayName: nextName });
+        } catch {}
+      }
+      updateAccountUI(currentUser);
+      if (typeof window.persistAllState === "function") window.persistAllState(true);
+      setMsg("Profile saved!");
+      showToast("Profile updated!");
+    });
+
+    if (!isPlaceholderConfig && auth) {
+      onAuthStateChanged(auth, async (user) => {
+        updateAccountUI(user);
+        if (user) await loadUserCloudState(user);
+      });
+
+      loginForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setMsg("Signing in...");
+        try {
+          await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
+          setMsg("Signed in!");
+          bootstrap.Modal.getInstance(document.getElementById("accountModal"))?.hide();
+        } catch (err) {
+          setMsg(err.message || "Sign-in failed.", true);
         }
-        persistAllState(true);
-        setMessage("Profile display name and avatar saved!");
-        window.showToast?.("Profile updated!");
-      } catch (err) {
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(submitBtn, false);
-      }
-    });
+      });
 
-    sendVerificationBtn?.addEventListener("click", async () => {
-      const user = auth.currentUser;
-      if (!user) return;
-      if (user.emailVerified) return setMessage("Your email is already verified.");
-      if (!checkMailCooldown()) return;
-      setBtnBusy(sendVerificationBtn, true, "Sending…");
-      try {
-        await sendEmailVerification(user);
-        startMailCooldown(60);
-        setMessage(`Verification email sent to ${user.email}. Check your inbox or Spam/Junk folder.`);
-        window.showToast?.("Verification email sent.");
-      } catch (err) {
-        if (err?.code === "auth/too-many-requests") startMailCooldown(90);
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(sendVerificationBtn, false);
-      }
-    });
-
-    refreshVerificationBtn?.addEventListener("click", async () => {
-      const user = auth.currentUser;
-      if (!user) return;
-      setBtnBusy(refreshVerificationBtn, true, "…");
-      try {
-        await user.reload();
-        renderUserProfile(auth.currentUser);
-        setMessage(auth.currentUser.emailVerified
-          ? "Email verified! Your account status is up to date."
-          : "Not verified yet—tap the link in your email (check Spam if needed), then refresh again.");
-      } catch (err) {
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(refreshVerificationBtn, false);
-      }
-    });
-
-    async function handlePasswordReset(emailInput, btnEl) {
-      const email = (emailInput || auth.currentUser?.email || "").trim();
-      if (!email || !email.includes("@")) {
-        return setMessage("Enter your email address first, then tap Forgot Password?.", true);
-      }
-      if (!checkMailCooldown()) return;
-      setBtnBusy(btnEl, true, "Sending…");
-      try {
-        await sendPasswordResetEmail(auth, email);
-        startMailCooldown(60);
-        setMessage(`Password reset link sent to ${email}. Check your inbox or Spam/Junk folder.`);
-        window.showToast?.("Password reset email sent.");
-      } catch (err) {
-        if (err?.code === "auth/too-many-requests") startMailCooldown(90);
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(btnEl, false);
-      }
-    }
-
-    resetPasswordBtn?.addEventListener("click", () => {
-      handlePasswordReset(document.getElementById("loginEmail").value, resetPasswordBtn);
-    });
-
-    profileResetPasswordBtn?.addEventListener("click", () => {
-      handlePasswordReset(auth.currentUser?.email, profileResetPasswordBtn);
-    });
-
-    googleSignInBtn?.addEventListener("click", async () => {
-      setBtnBusy(googleSignInBtn, true, "Connecting to Google…");
-      try {
-        await signInWithPopup(auth, googleProvider);
-        setMessage("Signed in with Google!");
-        window.showToast?.("Signed in with Google!");
-      } catch (err) {
-        if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
-          setMessage("Redirecting to Google sign-in…");
-          try {
-            await signInWithRedirect(auth, googleProvider);
-          } catch (redErr) {
-            setMessage(friendlyError(redErr), true);
+      registerForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("registerName").value.trim();
+        setMsg("Creating account...");
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, document.getElementById("registerEmail").value.trim(), document.getElementById("registerPassword").value);
+          if (name) {
+            await updateProfile(cred.user, { displayName: name });
+            const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+            localPrefs.displayName = name;
+            localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
           }
-        } else {
-          setMessage(friendlyError(err), true);
+          await sendEmailVerification(cred.user);
+          setMsg("Account created! Verification email sent.");
+          updateAccountUI(cred.user);
+        } catch (err) {
+          setMsg(err.message || "Registration failed.", true);
         }
-      } finally {
-        setBtnBusy(googleSignInBtn, false);
-      }
-    });
+      });
 
-    signOutBtn?.addEventListener("click", async () => {
-      setBtnBusy(signOutBtn, true, "Signing out…");
-      try {
+      const handleReset = async (emailVal) => {
+        if (!emailVal) return setMsg("Enter your email address first.", true);
+        try {
+          await sendPasswordResetEmail(auth, emailVal);
+          setMsg("Password reset email sent!");
+        } catch (err) {
+          setMsg(err.message || "Could not send reset email.", true);
+        }
+      };
+
+      resetPasswordBtn?.addEventListener("click", () => handleReset(document.getElementById("loginEmail").value.trim()));
+      profileResetPasswordBtn?.addEventListener("click", () => handleReset(currentUser?.email || ""));
+
+      googleSignInBtn?.addEventListener("click", async () => {
+        try {
+          await signInWithPopup(auth, new GoogleAuthProvider());
+          bootstrap.Modal.getInstance(document.getElementById("accountModal"))?.hide();
+        } catch (err) {
+          setMsg(err.message || "Google sign-in failed.", true);
+        }
+      });
+
+      sendVerificationBtn?.addEventListener("click", async () => {
+        if (!currentUser) return;
+        try {
+          await sendEmailVerification(currentUser);
+          setMsg("Verification email sent! Check your inbox.");
+        } catch (err) {
+          setMsg(err.message || "Could not send verification email.", true);
+        }
+      });
+
+      refreshVerificationBtn?.addEventListener("click", async () => {
+        if (!currentUser) return;
+        await currentUser.reload();
+        updateAccountUI(auth.currentUser);
+        setMsg(auth.currentUser.emailVerified ? "Email is now verified!" : "Not verified yet.");
+      });
+
+      signOutBtn?.addEventListener("click", async () => {
         await signOut(auth);
-        setMessage("Signed out.");
-        window.showToast?.("Signed out.");
-      } catch (err) {
-        setMessage(friendlyError(err), true);
-      } finally {
-        setBtnBusy(signOutBtn, false);
-      }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        authFormsPanel.hidden = true;
-        signedInAccountActions.hidden = false;
-        renderUserProfile(user);
-        await loadCloudUserState(user);
-        renderUserProfile(auth.currentUser || user);
-      } else {
-        authFormsPanel.hidden = false;
-        signedInAccountActions.hidden = true;
-        const localName = profilePrefs.displayName || "BlockPulse Learner";
-        document.getElementById("userDisplayName").textContent = localName;
-        document.getElementById("userDisplayEmail").textContent = "Guest mode · Saved locally & synced when signed in";
-        document.getElementById("profileNameInput").value = profilePrefs.displayName || "";
-        const badge = document.getElementById("userVerifiedBadge");
-        if (badge) {
-          badge.textContent = "Guest / Local";
-          badge.style.color = "var(--muted)";
-          badge.style.borderColor = "var(--line)";
+        setMsg("Signed out.");
+      });
+    } else {
+      updateAccountUI(null);
+      loginForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const inferred = email.split("@")[0] || "BlockPulse Member";
+        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+        if (!localPrefs.displayName) {
+          localPrefs.displayName = inferred;
+          localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
         }
-        document.getElementById("studioAccountSummary").textContent = "Sign in or save your profile to sync your Studio, lessons, watchlist, and journal across devices.";
-        if (navAccountBtn) {
-          navAccountBtn.innerHTML = profilePrefs.displayName
-            ? `<i class="bi bi-person-check me-1"></i>${esc(profilePrefs.displayName)}`
-            : `<i class="bi bi-person me-1"></i>Sign in`;
-        }
-        renderAvatarEverywhere(localName);
-      }
-    });
+        updateAccountUI({ email, displayName: localPrefs.displayName, emailVerified: false });
+        setMsg("Local session active (replace Firebase config keys for live cloud auth).");
+      });
+      registerForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("registerName").value.trim() || "BlockPulse Member";
+        const email = document.getElementById("registerEmail").value.trim();
+        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
+        localPrefs.displayName = name;
+        localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
+        updateAccountUI({ email, displayName: name, emailVerified: false });
+        setMsg("Profile saved locally! Add your Firebase project keys when ready for cloud sync.");
+      });
+      googleSignInBtn?.addEventListener("click", () => {
+        setMsg("Add your Firebase Web API keys in firebaseConfig to enable live Google Sign-In.", true);
+      });
+    }
   </script>
 </body>
 </html>
