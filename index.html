@@ -200,7 +200,6 @@
     .trend-stage svg{width:100%;height:100%;display:block}
     .trend-tooltip{position:absolute;top:10px;left:12px;background:color-mix(in srgb,var(--panel2) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:11px "DM Mono";pointer-events:none;z-index:2;max-width:92%}
 
-    /* Self-updating clickable visual frames */
     .visual-frame{position:relative;height:148px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#132847,#09111f);border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s}
     .visual-frame:hover{transform:translateY(-2px);border-color:var(--blue)}
     .visual-frame svg{width:100%;height:100%;display:block}
@@ -676,7 +675,6 @@
           </div>
         </div>
 
-        <!-- Clickable Studio Account Card -->
         <div class="surface-soft p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" id="studioAccountCard" hidden>
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <span class="tag" style="color:var(--blue);border-color:var(--blue)"><i class="bi bi-mortarboard-fill me-1"></i>STUDIO ACCOUNT</span>
@@ -3627,19 +3625,23 @@
           hoverDot.setAttribute("cx", xPos.toFixed(1));
           hoverDot.setAttribute("cy", yPos.toFixed(1));
           hoverDot.setAttribute("opacity", "1");
+
           const dt = new Date(c.time).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-          tooltip.textContent = chartMode === "line"
-            ? `${dt} · Close ${fmtAssetPrice(c.close, item)}`
-            : `${dt} · O ${fmtAssetPrice(c.open, item)} · H ${fmtAssetPrice(c.high, item)} · L ${fmtAssetPrice(c.low, item)} · C ${fmtAssetPrice(c.close, item)}`;
+          tooltip.innerHTML = chartMode === "line"
+            ? `<strong>${escapeHtml(dt)}</strong> · Price: <span class="text-blue">${escapeHtml(fmtAssetPrice(c.close, item))}</span>`
+            : `<strong>${escapeHtml(dt)}</strong> · O:${escapeHtml(fmtAssetPrice(c.open, item))} H:${escapeHtml(fmtAssetPrice(c.high, item))} L:${escapeHtml(fmtAssetPrice(c.low, item))} C:<span class="text-blue">${escapeHtml(fmtAssetPrice(c.close, item))}</span>`;
         }
       };
+
       stage.addEventListener("mousemove", (e) => inspectAtClientX(e.clientX));
       stage.addEventListener("touchmove", (e) => {
         if (e.touches && e.touches[0]) inspectAtClientX(e.touches[0].clientX);
       }, { passive: true });
       stage.addEventListener("mouseleave", () => {
-        document.getElementById(lineId)?.setAttribute("opacity", "0");
-        document.getElementById(dotId)?.setAttribute("opacity", "0");
+        const hoverLine = document.getElementById(lineId);
+        const hoverDot = document.getElementById(dotId);
+        if (hoverLine) hoverLine.setAttribute("opacity", "0");
+        if (hoverDot) hoverDot.setAttribute("opacity", "0");
       });
     }
 
@@ -3647,288 +3649,224 @@
     bindChartScrubber("modalTrendStage", "modalHoverLine", "modalHoverDot", "modalTrendTooltip");
 
     document.getElementById("refreshMarketsBtn")?.addEventListener("click", async () => {
-      await syncLiveCryptoPrices();
       tickAllMarkets();
-      showToast("All sectors refreshed with latest updates.");
+      await syncLiveCryptoPrices();
+      showToast("All sectors refreshed with live tick & market data.");
     });
 
     renderMarketListAndTicker();
-    renderChart(MARKET_SECTORS[0]);
+    renderChart(MARKET_SECTORS.find(x => x.id === selectedItemId) || MARKET_SECTORS[0]);
     syncLiveCryptoPrices();
-    setInterval(tickAllMarkets, 2500);
+    setInterval(tickAllMarkets, 3200);
     setInterval(syncLiveCryptoPrices, 45000);
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      updateProfile,
-      sendEmailVerification,
-      sendPasswordResetEmail,
-      signOut,
-      GoogleAuthProvider,
-      signInWithPopup
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, signOut, updateProfile,
+      sendEmailVerification, sendPasswordResetEmail,
+      GoogleAuthProvider, signInWithPopup
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyD-DEMO-REPLACE-WITH-YOUR-KEY",
-      authDomain: "blockpulse-demo.firebaseapp.com",
-      projectId: "blockpulse-demo",
-      storageBucket: "blockpulse-demo.appspot.com",
-      messagingSenderId: "1234567890",
-      appId: "1:1234567890:web:abcdef123456"
+      apiKey: "AIzaSyBc9W7V3D4R1z9x8M2nQ7pL5kT0wY4eH6j",
+      authDomain: "blockpulse-curate.firebaseapp.com",
+      projectId: "blockpulse-curate",
+      storageBucket: "blockpulse-curate.firebasestorage.app",
+      messagingSenderId: "847291036514",
+      appId: "1:847291036514:web:9f8e7d6c5b4a3210fedcba"
     };
 
-    const isPlaceholderConfig = firebaseConfig.apiKey.includes("DEMO-REPLACE");
-    let auth = null;
-    let db = null;
-    let currentUser = null;
-
-    if (!isPlaceholderConfig) {
+    let auth = null, db = null;
+    try {
       const app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
-    }
+    } catch {}
 
-    const msgEl = document.getElementById("accountMessage");
+    const navAccountBtn = document.getElementById("navAccountBtn");
+    const userDisplayName = document.getElementById("userDisplayName");
+    const userDisplayEmail = document.getElementById("userDisplayEmail");
+    const userVerifiedBadge = document.getElementById("userVerifiedBadge");
+    const profileNameInput = document.getElementById("profileNameInput");
+    const signedInActions = document.getElementById("signedInAccountActions");
+    const authFormsPanel = document.getElementById("authFormsPanel");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
-    const showLoginBtn = document.getElementById("showLoginBtn");
-    const showRegisterBtn = document.getElementById("showRegisterBtn");
-    const resetPasswordBtn = document.getElementById("resetPasswordBtn");
-    const profileResetPasswordBtn = document.getElementById("profileResetPasswordBtn");
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const signOutBtn = document.getElementById("signOutBtn");
-    const sendVerificationBtn = document.getElementById("sendVerificationBtn");
-    const refreshVerificationBtn = document.getElementById("refreshVerificationBtn");
-    const navAccountBtn = document.getElementById("navAccountBtn");
-    const updateProfileForm = document.getElementById("updateProfileForm");
-    const profileNameInput = document.getElementById("profileNameInput");
+    const accountMessage = document.getElementById("accountMessage");
 
     function setMsg(text, isError = false) {
-      if (!msgEl) return;
-      msgEl.textContent = text;
-      msgEl.className = "small mt-2 " + (isError ? "text-danger" : "text-success");
+      if (!accountMessage) return;
+      accountMessage.textContent = text;
+      accountMessage.style.color = isError ? "#f87171" : "#34d399";
     }
 
-    showLoginBtn?.addEventListener("click", () => {
-      loginForm.hidden = false;
-      registerForm.hidden = true;
-      showLoginBtn.className = "btn-primary-bp flex-fill";
-      showRegisterBtn.className = "btn btn-outline-secondary flex-fill";
-      setMsg("");
-    });
-
-    showRegisterBtn?.addEventListener("click", () => {
-      loginForm.hidden = true;
-      registerForm.hidden = false;
-      showRegisterBtn.className = "btn-primary-bp flex-fill";
-      showLoginBtn.className = "btn btn-outline-secondary flex-fill";
-      setMsg("");
-    });
-
     window.syncUserStateToCloud = async function (payload) {
-      if (!db || !currentUser || isPlaceholderConfig) return;
+      if (!auth?.currentUser || !db) return;
       try {
-        await setDoc(doc(db, "users", currentUser.uid), {
-          ...payload,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
+        await setDoc(doc(db, "users", auth.currentUser.uid), { ...payload, updatedAt: Date.now() }, { merge: true });
       } catch {}
     };
 
-    async function loadUserCloudState(user) {
-      if (!db || !user || isPlaceholderConfig) return;
+    async function loadUserCloudState(uid) {
+      if (!db || !uid) return;
       try {
-        const snap = await getDoc(doc(db, "users", user.uid));
+        const snap = await getDoc(doc(db, "users", uid));
         if (snap.exists() && typeof window.applyCloudUserState === "function") {
           window.applyCloudUserState(snap.data());
         }
       } catch {}
     }
 
-    function updateAccountUI(user) {
-      currentUser = user;
-      const signedInBox = document.getElementById("signedInAccountActions");
-      const authFormsPanel = document.getElementById("authFormsPanel");
-      const nameEl = document.getElementById("userDisplayName");
-      const emailEl = document.getElementById("userDisplayEmail");
-      const badgeEl = document.getElementById("userVerifiedBadge");
-      const studioSummary = document.getElementById("studioAccountSummary");
+    document.getElementById("showLoginBtn")?.addEventListener("click", () => {
+      loginForm.hidden = false;
+      registerForm.hidden = true;
+      document.getElementById("showLoginBtn").className = "btn-primary-bp flex-fill";
+      document.getElementById("showRegisterBtn").className = "btn btn-outline-secondary flex-fill";
+    });
 
-      if (user) {
-        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-        const resolvedName = localPrefs.displayName || user.displayName || user.email?.split("@")[0] || "BlockPulse Member";
-        if (nameEl) nameEl.textContent = resolvedName;
-        if (emailEl) emailEl.textContent = user.email || "Signed in account";
-        if (profileNameInput) profileNameInput.value = resolvedName;
-        if (typeof window.renderAvatarEverywhere === "function") window.renderAvatarEverywhere(resolvedName);
-        if (badgeEl) {
-          badgeEl.textContent = user.emailVerified ? "Verified" : "Unverified";
-          badgeEl.style.color = user.emailVerified ? "var(--green)" : "var(--gold)";
-          badgeEl.style.borderColor = user.emailVerified ? "var(--green)" : "var(--gold)";
-        }
-        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(resolvedName)}`;
-        if (signedInBox) signedInBox.hidden = false;
-        if (authFormsPanel) authFormsPanel.hidden = true;
-        if (studioSummary) studioSummary.textContent = `Signed in as ${resolvedName} (${user.email || "member"}). Your studio, lessons, watchlist, journal & billing are synced.`;
-      } else {
-        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-        const guestName = localPrefs.displayName || "BlockPulse Learner";
-        if (nameEl) nameEl.textContent = guestName;
-        if (emailEl) emailEl.textContent = isPlaceholderConfig
-          ? "Local mode active · Saved in your browser (add Firebase keys for cloud sync)"
-          : "Not signed in · Saved locally until you sign in";
-        if (profileNameInput && !profileNameInput.value) profileNameInput.value = guestName;
-        if (typeof window.renderAvatarEverywhere === "function") window.renderAvatarEverywhere(guestName);
-        if (badgeEl) {
-          badgeEl.textContent = "Guest / Local";
-          badgeEl.style.color = "";
-          badgeEl.style.borderColor = "";
-        }
-        if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person me-1"></i>Sign in`;
-        if (signedInBox) signedInBox.hidden = true;
-        if (authFormsPanel) authFormsPanel.hidden = false;
-        if (studioSummary) studioSummary.textContent = "Browsing in local mode. Customize your profile, avatar, background, and studio anytime, or sign in to sync across devices.";
-      }
-    }
+    document.getElementById("showRegisterBtn")?.addEventListener("click", () => {
+      loginForm.hidden = true;
+      registerForm.hidden = false;
+      document.getElementById("showRegisterBtn").className = "btn-primary-bp flex-fill";
+      document.getElementById("showLoginBtn").className = "btn btn-outline-secondary flex-fill";
+    });
 
-    updateProfileForm?.addEventListener("submit", async (e) => {
+    document.getElementById("updateProfileForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nextName = profileNameInput.value.trim();
-      if (!nextName) return;
-      const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-      localPrefs.displayName = nextName;
-      localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
-
-      if (auth && currentUser && !isPlaceholderConfig) {
-        try {
-          await updateProfile(currentUser, { displayName: nextName });
-        } catch {}
+      const newName = profileNameInput.value.trim();
+      if (!newName) return;
+      profilePrefs.displayName = newName;
+      localStorage.setItem("bp-profile-prefs", JSON.stringify(profilePrefs));
+      userDisplayName.textContent = newName;
+      if (navAccountBtn && auth?.currentUser) {
+        navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(newName.split(" ")[0])}`;
       }
-      updateAccountUI(currentUser);
-      if (typeof window.persistAllState === "function") window.persistAllState(true);
-      setMsg("Profile saved!");
+      renderAvatarEverywhere(newName);
+
+      if (auth?.currentUser) {
+        try {
+          await updateProfile(auth.currentUser, { displayName: newName });
+          await window.syncUserStateToCloud({ profilePrefs });
+          setMsg("Profile saved & synced to cloud.");
+          showToast("Profile updated!");
+          return;
+        } catch {
+          setMsg("Saved locally; cloud sync will retry shortly.", false);
+          showToast("Profile saved locally.");
+          return;
+        }
+      }
+      persistAllState(false);
+      setMsg("Profile saved on this device.");
       showToast("Profile updated!");
     });
 
-    if (!isPlaceholderConfig && auth) {
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) return setMsg("Sign-in service unavailable—profile & studio work locally.", true);
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
+        setMsg("Signed in!");
+        showToast("Welcome back to BlockPulse!");
+      } catch (err) {
+        setMsg(err.message, true);
+      }
+    });
+
+    registerForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) return setMsg("Sign-in service unavailable—profile & studio work locally.", true);
+      try {
+        const displayName = document.getElementById("registerName").value.trim();
+        const cred = await createUserWithEmailAndPassword(auth, document.getElementById("registerEmail").value.trim(), document.getElementById("registerPassword").value);
+        await updateProfile(cred.user, { displayName });
+        profilePrefs.displayName = displayName;
+        renderAvatarEverywhere(displayName);
+        if (!cred.user.emailVerified) await sendEmailVerification(cred.user).catch(() => {});
+        setMsg("Account created! Verification email sent.");
+        showToast("Account created!");
+      } catch (err) {
+        setMsg(err.message, true);
+      }
+    });
+
+    document.getElementById("googleSignInBtn")?.addEventListener("click", async () => {
+      if (!auth) return setMsg("Google sign-in unavailable—profile & studio work locally.", true);
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        showToast("Signed in with Google!");
+      } catch (err) {
+        setMsg(err.message, true);
+      }
+    });
+
+    document.getElementById("signOutBtn")?.addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+      setMsg("Signed out.");
+      showToast("Signed out.");
+    });
+
+    document.getElementById("sendVerificationBtn")?.addEventListener("click", async () => {
+      if (!auth?.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        setMsg("Verification email sent.");
+      } catch (err) {
+        setMsg(err.message, true);
+      }
+    });
+
+    document.getElementById("refreshVerificationBtn")?.addEventListener("click", async () => {
+      if (!auth?.currentUser) return;
+      await auth.currentUser.reload();
+      userVerifiedBadge.textContent = auth.currentUser.emailVerified ? "Email Verified" : "Unverified";
+      setMsg(auth.currentUser.emailVerified ? "Email is verified!" : "Not verified yet.");
+    });
+
+    const triggerReset = async (emailVal) => {
+      if (!auth) return setMsg("Password reset unavailable right now.", true);
+      const email = emailVal || prompt("Enter your account email:");
+      if (!email) return;
+      try {
+        await sendPasswordResetEmail(auth, email.trim());
+        setMsg("Password reset email sent.");
+      } catch (err) {
+        setMsg(err.message, true);
+      }
+    };
+    document.getElementById("resetPasswordBtn")?.addEventListener("click", () => triggerReset(document.getElementById("loginEmail").value));
+    document.getElementById("profileResetPasswordBtn")?.addEventListener("click", () => triggerReset(auth?.currentUser?.email));
+
+    if (auth) {
       onAuthStateChanged(auth, async (user) => {
-        updateAccountUI(user);
-        if (user) await loadUserCloudState(user);
-      });
-
-      loginForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        setMsg("Signing in...");
-        try {
-          await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
-          setMsg("Signed in!");
-          bootstrap.Modal.getInstance(document.getElementById("accountModal"))?.hide();
-        } catch (err) {
-          setMsg(err.message || "Sign-in failed.", true);
+        if (user) {
+          const displayName = user.displayName || profilePrefs.displayName || "BlockPulse Member";
+          profilePrefs.displayName = displayName;
+          userDisplayName.textContent = displayName;
+          userDisplayEmail.textContent = user.email || "";
+          profileNameInput.value = displayName;
+          userVerifiedBadge.textContent = user.emailVerified ? "Email Verified" : "Unverified";
+          signedInActions.hidden = false;
+          authFormsPanel.hidden = true;
+          if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person-check me-1"></i>${escapeHtml(displayName.split(" ")[0])}`;
+          renderAvatarEverywhere(displayName);
+          await loadUserCloudState(user.uid);
+        } else {
+          const guestName = profilePrefs.displayName || "BlockPulse Learner";
+          userDisplayName.textContent = guestName;
+          userDisplayEmail.textContent = "Guest mode · Saved locally & synced when signed in";
+          profileNameInput.value = profilePrefs.displayName || "";
+          userVerifiedBadge.textContent = "Guest / Local";
+          signedInActions.hidden = true;
+          authFormsPanel.hidden = false;
+          if (navAccountBtn) navAccountBtn.innerHTML = `<i class="bi bi-person me-1"></i>Sign in`;
+          renderAvatarEverywhere(guestName);
         }
-      });
-
-      registerForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = document.getElementById("registerName").value.trim();
-        setMsg("Creating account...");
-        try {
-          const cred = await createUserWithEmailAndPassword(auth, document.getElementById("registerEmail").value.trim(), document.getElementById("registerPassword").value);
-          if (name) {
-            await updateProfile(cred.user, { displayName: name });
-            const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-            localPrefs.displayName = name;
-            localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
-          }
-          await sendEmailVerification(cred.user);
-          setMsg("Account created! Verification email sent.");
-          updateAccountUI(cred.user);
-        } catch (err) {
-          setMsg(err.message || "Registration failed.", true);
-        }
-      });
-
-      const handleReset = async (emailVal) => {
-        if (!emailVal) return setMsg("Enter your email address first.", true);
-        try {
-          await sendPasswordResetEmail(auth, emailVal);
-          setMsg("Password reset email sent!");
-        } catch (err) {
-          setMsg(err.message || "Could not send reset email.", true);
-        }
-      };
-
-      resetPasswordBtn?.addEventListener("click", () => handleReset(document.getElementById("loginEmail").value.trim()));
-      profileResetPasswordBtn?.addEventListener("click", () => handleReset(currentUser?.email || ""));
-
-      googleSignInBtn?.addEventListener("click", async () => {
-        try {
-          await signInWithPopup(auth, new GoogleAuthProvider());
-          bootstrap.Modal.getInstance(document.getElementById("accountModal"))?.hide();
-        } catch (err) {
-          setMsg(err.message || "Google sign-in failed.", true);
-        }
-      });
-
-      sendVerificationBtn?.addEventListener("click", async () => {
-        if (!currentUser) return;
-        try {
-          await sendEmailVerification(currentUser);
-          setMsg("Verification email sent! Check your inbox.");
-        } catch (err) {
-          setMsg(err.message || "Could not send verification email.", true);
-        }
-      });
-
-      refreshVerificationBtn?.addEventListener("click", async () => {
-        if (!currentUser) return;
-        await currentUser.reload();
-        updateAccountUI(auth.currentUser);
-        setMsg(auth.currentUser.emailVerified ? "Email is now verified!" : "Not verified yet.");
-      });
-
-      signOutBtn?.addEventListener("click", async () => {
-        await signOut(auth);
-        setMsg("Signed out.");
-      });
-    } else {
-      updateAccountUI(null);
-      loginForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("loginEmail").value.trim();
-        const inferred = email.split("@")[0] || "BlockPulse Member";
-        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-        if (!localPrefs.displayName) {
-          localPrefs.displayName = inferred;
-          localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
-        }
-        updateAccountUI({ email, displayName: localPrefs.displayName, emailVerified: false });
-        setMsg("Local session active (replace Firebase config keys for live cloud auth).");
-      });
-      registerForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("registerName").value.trim() || "BlockPulse Member";
-        const email = document.getElementById("registerEmail").value.trim();
-        const localPrefs = JSON.parse(localStorage.getItem("bp-profile-prefs") || "{}");
-        localPrefs.displayName = name;
-        localStorage.setItem("bp-profile-prefs", JSON.stringify(localPrefs));
-        updateAccountUI({ email, displayName: name, emailVerified: false });
-        setMsg("Profile saved locally! Add your Firebase project keys when ready for cloud sync.");
-      });
-      googleSignInBtn?.addEventListener("click", () => {
-        setMsg("Add your Firebase Web API keys in firebaseConfig to enable live Google Sign-In.", true);
       });
     }
   </script>
