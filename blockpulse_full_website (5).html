@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061126">
+  <meta name="description" content="BlockPulse — learn, practise and understand investment and crypto markets.">
+  <title>BlockPulse | Learn. Practice. Trade Smarter.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <style>
+    :root{--bg:#050d1d;--panel:#0a1830;--panel2:#0d2040;--line:#18365f;--blue:#087cff;--cyan:#00c8ff;--text:#f4f8ff;--muted:#9eb2d1;--green:#13d69a;--red:#ff5570;--shadow:0 18px 50px #0007}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 65% -15%,#123d79 0,transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;display:flex;align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid #17345c;background:#061126ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;min-width:205px;font-family:"Space Grotesk";font-weight:700;font-size:22px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#1ba8ff,#0755d8);display:grid;place-items:center;font-weight:800;font-size:23px;box-shadow:0 0 25px #087cff66}.brand span span{color:#159cff}.tagline{font-size:10px;color:#a9c2e5;font-weight:500;display:block;margin-top:-3px}.search{flex:1;max-width:560px;position:relative}.search input{width:100%;background:#0b1c37;border:1px solid #1b3d68;border-radius:24px;padding:12px 18px 12px 42px;color:white;outline:none}.search:before{content:"⌕";position:absolute;left:16px;top:6px;font-size:25px;color:#80baff}.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}.icon-btn,.menu-btn{border:1px solid #24466e;background:#0c1e3a;color:#dceaff;border-radius:12px;padding:10px 13px}.primary{background:linear-gradient(100deg,#087cff,#0755e8);border:0;color:white;padding:11px 17px;border-radius:11px;font-weight:700;box-shadow:0 8px 22px #006dff44}.secondary{background:#0b1d39;border:1px solid #285080;color:#dceaff;padding:10px 15px;border-radius:10px;font-weight:600}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1700px;margin:auto}.sidebar{padding:22px 14px;border-right:1px solid #17345c;min-height:calc(100vh - 72px);position:sticky;top:72px;height:calc(100vh - 72px)}.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#c4d4eb;text-align:left;padding:13px 14px;border-radius:11px;font-weight:600}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#086bea,#0750c5);color:white;box-shadow:0 7px 22px #006dff38}.nav .nav-icon{display:inline-block;width:27px;font-size:17px}.side-note{margin-top:35px;border:1px solid #1b4b86;background:linear-gradient(145deg,#0c2c60,#091a36);padding:18px;border-radius:15px;color:#dceaff}.side-note strong{display:block;font-size:18px;margin-bottom:7px}.side-note p{font-size:12px;color:#b4c9e7;line-height:1.5}.main{padding:25px;min-width:0}.page{display:none}.page.active{display:block}.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;min-height:300px;padding:35px;border:1px solid #1c5a9c;border-radius:22px;background:linear-gradient(110deg,#071a39eF 10%,#063c83c9 70%,#06214b),url("https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1400&q=85") center/cover;overflow:hidden;box-shadow:var(--shadow)}.eyebrow{color:#48c9ff;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.hero h1{font:700 clamp(32px,4vw,54px)/1.04 "Space Grotesk";margin:12px 0}.hero h1 em{font-style:normal;color:#168eff}.hero p{max-width:590px;color:#d0e1f8;line-height:1.65}.hero-art{min-height:220px;display:grid;place-items:center;text-align:center}.hero-art .orb{width:min(270px,75%);aspect-ratio:1;border-radius:50%;border:1px solid #42b9ff88;background:radial-gradient(circle at 35% 30%,#28aaff88,#0b347b55 48%,#06142c);box-shadow:0 0 70px #087cff66;display:grid;place-items:center;font-size:90px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ticker{display:flex;gap:0;overflow:auto;margin:17px 0;border:1px solid var(--line);border-radius:13px;background:#091a34}.ticker-item{min-width:175px;padding:13px 17px;border-right:1px solid #18365f;font-size:12px}.ticker-item b{display:block;font-size:14px;margin-bottom:3px}.up{color:var(--green)}.down{color:var(--red)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 14px}.section-head h2{font:700 22px "Space Grotesk";margin:0}.muted{color:var(--muted)}.grid{display:grid;gap:14px}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-6{grid-template-columns:repeat(6,minmax(0,1fr))}.feature,.card{background:linear-gradient(145deg,#0d2040,#08162c);border:1px solid #1b3c66;border-radius:15px;padding:18px;min-width:0}.feature{transition:.2s}.feature:hover,.course:hover{transform:translateY(-3px);border-color:#168eff}.feature .big-icon{font-size:27px;color:#29aaff}.feature h3{margin:10px 0 6px}.feature p,.course p{font-size:13px;line-height:1.5;color:#afc3df}.link{color:#27baff;text-decoration:none;font-weight:700;font-size:13px}.course{overflow:hidden;padding:0;border:1px solid #1b3c66;border-radius:15px;background:#0a1a34;transition:.2s}.course img{width:100%;height:130px;object-fit:cover;display:block}.course-body{padding:15px}.pill{display:inline-block;border:1px solid #23568d;background:#0a2b58;color:#6bcaff;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}.course h3{font-size:15px;margin:10px 0 5px}.progress{height:7px;background:#1b3151;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#087cff,#00c9ff);width:0}.stat{font-size:25px;font-weight:800;font-family:"Space Grotesk"}.stat-label{font-size:12px;color:#a9bedc}.two-col{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:15px}.chart-wrap{height:360px;position:relative}.chart-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chart-toolbar button,.tool-btn{background:#10284a;border:1px solid #28517e;color:#d5e7ff;border-radius:8px;padding:8px 10px;font-size:12px}.chart-toolbar button.active,.tool-btn.active{background:#086be7;border-color:#1b9aff;color:white}.chart-panel{position:relative;min-height:360px}.chart-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.trade-form{display:grid;gap:10px}.field label{display:block;font-size:12px;color:#a9bedc;margin-bottom:6px}.field input,.field select{width:100%;background:#07152b;border:1px solid #24466e;border-radius:9px;padding:11px;color:white;outline:none}.trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buy{background:#087b5d;border:0;color:white;border-radius:9px;padding:12px;font-weight:800}.sell{background:#b52e4b;border:0;color:white;border-radius:9px;padding:12px;font-weight:800}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #1b3455}th{color:#8faed3;font-size:11px;text-transform:uppercase;letter-spacing:.6px}td{color:#dceaff}.empty{padding:24px;text-align:center;color:#91a9c8}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#0a1b35;border:1px solid #23466f;color:#bcd1ec;border-radius:9px;padding:9px 13px}.tabs button.active{background:#086be7;color:white}.notice{padding:12px 14px;border:1px solid #255182;background:#0a2446;border-radius:10px;color:#b9d6f7;font-size:12px;line-height:1.5}.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modal-box{width:min(440px,100%);background:#0a1a33;border:1px solid #2a578b;border-radius:18px;padding:23px;box-shadow:var(--shadow)}.modal-box h2{margin-top:0}.modal-box input{width:100%;padding:12px;background:#061329;color:white;border:1px solid #28486e;border-radius:9px;margin:6px 0 12px}.close{float:right;background:none;border:0;color:white;font-size:22px}.footer{margin-top:40px;padding:25px;border-top:1px solid #17345c;color:#8fa9ca;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.mobile-menu{display:none}
+    @media(max-width:1100px){.grid-6{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+    @media(max-width:760px){.topbar{height:62px;padding:0 12px;gap:9px}.brand{min-width:0;font-size:18px}.brand-mark{width:33px;height:33px}.search{display:none}.top-actions .icon-btn{padding:8px}.mobile-menu{display:inline-block}.layout{display:block}.sidebar{display:none;position:fixed;z-index:30;top:62px;left:0;width:245px;height:calc(100vh - 62px);background:#07142a;box-shadow:var(--shadow)}.sidebar.open{display:block}.main{padding:14px}.hero{padding:23px;min-height:0}.hero h1{font-size:35px}.grid-3,.grid-4,.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.chart-wrap{height:300px}.section-head h2{font-size:19px}.footer{display:block}}
+    @media(max-width:420px){.grid-3,.grid-4,.grid-6{grid-template-columns:1fr}.hero h1{font-size:31px}.top-actions .secondary{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="menu-btn mobile-menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    <div class="brand"><div class="brand-mark">B</div><span>Block<span>Pulse</span><small class="tagline">Learn · Practice · Trade Smarter</small></span></div>
+    <div class="search"><input id="globalSearch" placeholder="Search markets, courses or tools..." onkeydown="if(event.key==='Enter')searchSite()"></div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">◐</button>
+      <button class="icon-btn" onclick="openAuth()">♙ <span id="userLabel">Sign in</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <button class="active" data-page="home" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>Home</button>
+        <button data-page="academy" onclick="showPage('academy',this)"><span class="nav-icon">▣</span>Academy</button>
+        <button data-page="studio" onclick="showPage('studio',this)"><span class="nav-icon">▥</span>Trading Studio</button>
+        <button data-page="portfolio" onclick="showPage('portfolio',this)"><span class="nav-icon">▤</span>Portfolio</button>
+        <button data-page="research" onclick="showPage('research',this)"><span class="nav-icon">⌕</span>Research</button>
+        <button data-page="tools" onclick="showPage('tools',this)"><span class="nav-icon">⚒</span>Tools</button>
+        <button data-page="community" onclick="showPage('community',this)"><span class="nav-icon">♧</span>Community</button>
+      </nav>
+      <div class="side-note"><strong>Learn today.<br>Trade better tomorrow.</strong><p>Build market knowledge before putting real money at risk.</p><button class="primary" onclick="showPage('academy')">Explore Academy →</button></div>
+    </aside>
+    <main class="main">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div><div class="eyebrow">Welcome to BlockPulse</div><h1>Learn. Practice.<br>Trade <em>Smarter.</em></h1><p>Clear, independent education for investment and crypto markets — with practical tools to learn, practise and understand the markets.</p><div class="actions"><button class="primary" onclick="showPage('academy')">▶ Start learning</button><button class="secondary" onclick="showPage('studio')">Explore trading studio →</button></div></div>
+          <div class="hero-art"><div class="orb">📈</div></div>
+        </div>
+        <div class="ticker" id="ticker"><div class="ticker-item">Loading market prices…</div></div>
+        <div class="section-head"><h2>Explore BlockPulse</h2><span class="muted">Your learning workspace</span></div>
+        <div class="grid grid-6">
+          <article class="feature"><div class="big-icon">🎓</div><h3>Academy</h3><p>Structured courses from beginner to advanced.</p><a class="link" href="#" onclick="showPage('academy');return false">Start learning →</a></article>
+          <article class="feature"><div class="big-icon">📊</div><h3>Trading Studio</h3><p>Charts, indicators and risk-free demo practice.</p><a class="link" href="#" onclick="showPage('studio');return false">Open studio →</a></article>
+          <article class="feature"><div class="big-icon">💼</div><h3>Portfolio</h3><p>Track virtual holdings and performance.</p><a class="link" href="#" onclick="showPage('portfolio');return false">View portfolio →</a></article>
+          <article class="feature"><div class="big-icon">📰</div><h3>Research</h3><p>Market explainers and educational insights.</p><a class="link" href="#" onclick="showPage('research');return false">Explore research →</a></article>
+          <article class="feature"><div class="big-icon">🧰</div><h3>Tools</h3><p>Calculators and useful trading references.</p><a class="link" href="#" onclick="showPage('tools');return false">Try tools →</a></article>
+          <article class="feature"><div class="big-icon">👥</div><h3>Community</h3><p>A place for learners to connect.</p><a class="link" href="#" onclick="showPage('community');return false">Visit community →</a></article>
+        </div>
+        <div class="section-head"><h2>Featured learning</h2><a class="link" href="#" onclick="showPage('academy');return false">View academy →</a></div>
+        <div class="grid grid-3" id="homeCourses"></div>
+      </section>
+
+      <section class="page" id="page-academy">
+        <div class="hero"><div><div class="eyebrow">BlockPulse Academy</div><h1>Learn the markets.<br><em>Build your skills.</em></h1><p>Practical learning paths covering trading basics, technical analysis, crypto markets, risk management and investing principles.</p><div class="actions"><button class="primary" onclick="document.getElementById('courseGrid').scrollIntoView({behavior:'smooth'})">Browse courses</button></div></div><div class="hero-art"><div class="orb">🎓</div></div></div>
+        <div class="section-head"><h2>Course categories</h2><span class="muted">Choose a learning path</span></div>
+        <div class="grid grid-6">
+          <article class="feature"><div class="big-icon">📈</div><h3>Trading basics</h3><p>Market foundations.</p></article><article class="feature"><div class="big-icon">🕯️</div><h3>Technical analysis</h3><p>Charts and indicators.</p></article><article class="feature"><div class="big-icon">₿</div><h3>Crypto markets</h3><p>Digital assets.</p></article><article class="feature"><div class="big-icon">🛡️</div><h3>Risk management</h3><p>Protect your capital.</p></article><article class="feature"><div class="big-icon">🧠</div><h3>Strategies</h3><p>Plan and test ideas.</p></article><article class="feature"><div class="big-icon">🌱</div><h3>Investing</h3><p>Long-term principles.</p></article>
+        </div>
+        <div class="section-head"><h2>Featured courses</h2><span class="muted" id="academyProgress">0 lessons completed</span></div><div class="grid grid-3" id="courseGrid"></div>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="section-head"><div><div class="eyebrow">Practice without real-money risk</div><h2>Demo Trading Studio</h2></div><span class="pill">LIVE MARKET DATA · VIRTUAL ORDERS</span></div>
+        <div class="ticker" id="studioTicker"></div>
+        <div class="two-col">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><strong id="chartSymbol">BTC/USDT</strong><div class="muted" style="font-size:12px" id="chartPrice">Loading price…</div></div><select id="symbolSelect" onchange="changeSymbol()" style="background:#07152b;color:white;border:1px solid #24466e;padding:9px;border-radius:8px"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option><option value="BNBUSDT">BNB/USDT</option><option value="SOLUSDT">SOL/USDT</option><option value="XRPUSDT">XRP/USDT</option><option value="ADAUSDT">ADA/USDT</option></select></div>
+            <div class="chart-toolbar"><button class="active" onclick="setIntervalValue('1m',this)">1m</button><button onclick="setIntervalValue('5m',this)">5m</button><button onclick="setIntervalValue('15m',this)">15m</button><button onclick="setIntervalValue('1h',this)">1h</button><button onclick="setIntervalValue('4h',this)">4h</button><button onclick="setIntervalValue('1d',this)">1D</button><button onclick="toggleSMA(this)">SMA 20</button><button onclick="toggleEMA(this)">EMA 50</button></div>
+            <div class="chart-toolbar"><span class="muted" style="font-size:12px;padding:8px">Drawing tools:</span><button class="tool-btn active" data-tool="none" onclick="setDrawTool('none',this)">Pointer</button><button class="tool-btn" data-tool="line" onclick="setDrawTool('line',this)">Trend line</button><button class="tool-btn" data-tool="hline" onclick="setDrawTool('hline',this)">Horizontal</button><button class="tool-btn" data-tool="rect" onclick="setDrawTool('rect',this)">Rectangle</button><button class="tool-btn" data-tool="text" onclick="setDrawTool('text',this)">Text</button><button class="tool-btn" onclick="undoDrawing()">Undo</button><button class="tool-btn" onclick="clearDrawings()">Clear</button></div>
+            <div class="chart-panel" id="chartPanel"><div id="priceChart" class="chart-wrap"></div><canvas id="drawingCanvas" class="chart-canvas"></canvas></div>
+            <div class="notice" style="margin-top:10px">Chart prices are fetched from Binance public market data. Drawing tools are for chart study only; your drawings are kept in this browser session.</div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Demo account</h3><div class="stat" id="demoBalance">$10,000.00</div><div class="stat-label">Virtual cash balance · resets in this browser only</div>
+            <div class="section-head"><h3>Place demo order</h3><span class="pill">NO REAL MONEY</span></div>
+            <div class="trade-form">
+              <div class="field"><label>Order type</label><select id="orderType"><option value="market">Market (simulated)</option><option value="limit">Limit (simulated at current price)</option></select></div>
+              <div class="field"><label>Quantity (asset units)</label><input id="orderQty" type="number" min="0.000001" step="any" value="0.01"></div>
+              <div class="field"><label>Estimated price</label><input id="orderPrice" readonly value="Loading…"></div>
+              <div class="trade-buttons"><button class="buy" onclick="placeDemoOrder('buy')">Buy / Long</button><button class="sell" onclick="placeDemoOrder('sell')">Sell / Close</button></div>
+              <div id="tradeMessage" class="muted" style="font-size:12px">Orders use virtual funds and are stored on this device.</div>
+            </div>
+            <div class="section-head"><h3>Market watch</h3></div><div id="watchlist"></div>
+          </div>
+        </div>
+        <div class="section-head"><h2>Demo order history</h2><button class="secondary" onclick="resetDemo()">Reset demo account</button></div>
+        <div class="card table-scroll"><table><thead><tr><th>Time</th><th>Side</th><th>Pair</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead><tbody id="orderHistory"><tr><td colspan="6" class="empty">No demo orders yet.</td></tr></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-portfolio">
+        <div class="section-head"><div><div class="eyebrow">Virtual account overview</div><h2>My Portfolio</h2><span class="muted">Track demo holdings and simulated performance</span></div><span class="pill">DEMO DATA</span></div>
+        <div class="grid grid-4">
+          <div class="card"><div class="stat-label">Available virtual cash</div><div class="stat" id="portfolioCash">$10,000</div></div><div class="card"><div class="stat-label">Open holdings</div><div class="stat" id="portfolioHoldings">0</div></div><div class="card"><div class="stat-label">Portfolio value</div><div class="stat" id="portfolioValue">$10,000</div></div><div class="card"><div class="stat-label">Demo profit / loss</div><div class="stat" id="portfolioPL">$0.00</div></div>
+        </div>
+        <div class="section-head"><h2>Your holdings</h2></div><div class="card table-scroll"><table><thead><tr><th>Asset</th><th>Quantity</th><th>Average entry</th><th>Live price</th><th>Market value</th><th>Unrealised P/L</th></tr></thead><tbody id="holdingsTable"><tr><td colspan="6" class="empty">Your demo holdings will appear here after a buy order.</td></tr></tbody></table></div>
+        <div class="notice" style="margin-top:14px">This is a practice portfolio, not a brokerage account or a record of real investments.</div>
+      </section>
+
+      <section class="page" id="page-research">
+        <div class="section-head"><div><div class="eyebrow">Understand the bigger picture</div><h2>Research & Market Insights</h2></div></div>
+        <div class="grid grid-3">
+          <article class="course"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80" alt="Financial market chart"><div class="course-body"><span class="pill">MARKET BASICS</span><h3>How to read a market chart</h3><p>Learn what price, volume and timeframes can tell you.</p><a class="link" href="#" onclick="openLesson('How to read a market chart','A price chart shows how an asset has moved over time. Candles display open, high, low and close prices. Volume gives context about activity. Compare multiple timeframes and avoid relying on one signal.');return false">Read explainer →</a></div></article>
+          <article class="course"><img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901d?auto=format&fit=crop&w=900&q=80" alt="Cryptocurrency coins"><div class="course-body"><span class="pill">CRYPTO EDUCATION</span><h3>Understanding crypto volatility</h3><p>Explore why digital-asset prices can move quickly.</p><a class="link" href="#" onclick="openLesson('Understanding crypto volatility','Crypto assets can be volatile due to liquidity, news, market sentiment, leverage and changing demand. Volatility can increase both potential gains and potential losses. Learn position sizing and risk limits before trading.');return false">Read explainer →</a></div></article>
+          <article class="course"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Financial analytics"><div class="course-body"><span class="pill">RISK MANAGEMENT</span><h3>Build a risk-first plan</h3><p>Understand exposure, stop levels and position sizing.</p><a class="link" href="#" onclick="showPage('tools');return false">Open risk tools →</a></div></article>
+        </div>
+        <div class="notice" style="margin-top:16px">Educational material only. Research articles and sample insights are not personalised financial advice or trade recommendations.</div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="section-head"><div><div class="eyebrow">Plan before you practise</div><h2>Trading & Learning Tools</h2></div></div>
+        <div class="grid grid-3">
+          <div class="card"><h3>Position size calculator</h3><p class="muted" style="font-size:12px">Estimate quantity based on account risk.</p><div class="field"><label>Account balance ($)</label><input id="calcBalance" type="number" value="1000"></div><div class="field"><label>Risk per trade (%)</label><input id="calcRisk" type="number" value="1" step=".1"></div><div class="field"><label>Entry price ($)</label><input id="calcEntry" type="number" value="100"></div><div class="field"><label>Stop price ($)</label><input id="calcStop" type="number" value="95"></div><button class="primary" style="margin-top:12px" onclick="calculatePosition()">Calculate</button><p id="positionResult" class="notice" style="margin-top:12px">Enter values to calculate your estimated position size.</p></div>
+          <div class="card"><h3>Profit / loss calculator</h3><div class="field"><label>Entry price</label><input id="plEntry" type="number" value="100"></div><div class="field"><label>Exit price</label><input id="plExit" type="number" value="110"></div><div class="field"><label>Quantity</label><input id="plQty" type="number" value="2"></div><button class="primary" style="margin-top:12px" onclick="calculatePL()">Calculate P/L</button><p id="plResult" class="notice" style="margin-top:12px">Estimated result will appear here.</p></div>
+          <div class="card"><h3>Trading glossary</h3><div class="field"><label>Choose a term</label><select id="glossarySelect" onchange="showGlossary()"><option value="candlestick">Candlestick</option><option value="liquidity">Liquidity</option><option value="volatility">Volatility</option><option value="spread">Spread</option><option value="stoploss">Stop-loss</option><option value="leverage">Leverage</option><option value="riskreward">Risk/reward</option></select></div><p id="glossaryText" class="notice">A candlestick represents price movement over a chosen period.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-community">
+        <div class="section-head"><div><div class="eyebrow">Learn together</div><h2>BlockPulse Community</h2></div></div>
+        <div class="card"><h3>Welcome to the learner community</h3><p class="muted">Community discussions will be enabled after a secure Firebase database and moderation rules are configured.</p><div class="notice">For launch: add member profiles, moderated discussion rooms, reporting tools and clear community guidelines. Do not publish private account details or investment promises.</div><button class="primary" style="margin-top:15px" onclick="openAuth()">Sign in / Create account</button></div>
+      </section>
+
+      <footer class="footer"><div><strong>BlockPulse</strong><br>Learn · Practice · Trade Smarter</div><div>Independent financial education. No guaranteed returns. Demo trading uses virtual funds only.</div><div>© <span id="year"></span> SEDGO Group · All rights reserved.</div></footer>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="authModal"><div class="modal-box"><button class="close" onclick="closeAuth()">×</button><h2 id="authTitle">Welcome to BlockPulse</h2><p class="muted" style="font-size:13px">Use your account to access member features.</p><label class="field"><span class="muted">Email</span><input id="authEmail" type="email" placeholder="you@example.com"></label><label class="field"><span class="muted">Password</span><input id="authPassword" type="password" placeholder="At least 6 characters"></label><button class="primary" style="width:100%;margin-top:6px" onclick="submitAuth()">Sign in</button><button class="secondary" style="width:100%;margin-top:9px" onclick="toggleAuthMode()" id="authToggle">Create a new account</button><p id="authMessage" class="muted" style="font-size:12px"></p><p class="muted" style="font-size:11px">Firebase sign-in activates after you insert your existing Firebase web configuration in the code.</p></div></div>
+<div class="modal" id="lessonModal"><div class="modal-box"><button class="close" onclick="closeLesson()">×</button><h2 id="lessonTitle">Lesson</h2><p id="lessonBody" style="line-height:1.7;color:#c3d6f0"></p><button class="primary" onclick="completeLesson()">Mark lesson complete</button><p id="lessonMessage" class="muted" style="font-size:12px"></p></div></div>
+
+<script>
+/* =========================
+   FIREBASE CONFIGURATION
+   Keep your existing API key from Firebase Console.
+   Firebase Console > Project settings > Your apps > SDK setup.
+   ========================= */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_EXISTING_FIREBASE_API_KEY_HERE",
+  authDomain: "blockpulse-46995.firebaseapp.com",
+  projectId: "blockpulse-46995",
+  storageBucket: "blockpulse-46995.firebasestorage.app",
+  appId: "1:371360036482:web:b367d4921b875b164ea69b"
+};
+let auth = null;
+try {
+  if (window.firebase && firebaseConfig.apiKey.startsWith("AIza")) {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    auth.onAuthStateChanged(user => {
+      document.getElementById("userLabel").textContent = user ? (user.displayName || user.email.split("@")[0]) : "Sign in";
+    });
+  }
+} catch(e) { console.warn("Firebase setup:",e); }
+
+const fmt = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Number(n)||0);
+const symbols = ["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT"];
+const names = {BTCUSDT:"Bitcoin",ETHUSDT:"Ethereum",BNBUSDT:"BNB",SOLUSDT:"Solana",XRPUSDT:"XRP",ADAUSDT:"Cardano"};
+let prices = {}, changes = {}, currentSymbol="BTCUSDT", currentInterval="1m", chart=null, candleSeries=null, smaSeries=null, emaSeries=null, candleData=[];
+let showSMA=false, showEMA=false, drawTool="none", drawings=[], drawingStart=null, lessonToComplete=null, authMode="signin";
+let demo = JSON.parse(localStorage.getItem("bp_demo_v1") || "null") || {cash:10000,holdings:{},orders:[]};
+let lessons = JSON.parse(localStorage.getItem("bp_lessons") || "[]");
+
+const courses = [
+ {title:"Trading Basics for Beginners",level:"BEGINNER",desc:"Understand markets, orders, charts and the language of trading.",img:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80",lesson:"Your first steps in trading"},
+ {title:"Technical Analysis Essentials",level:"INTERMEDIATE",desc:"Explore trends, support, resistance and common indicators.",img:"https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=800&q=80",lesson:"Reading a candlestick chart"},
+ {title:"Crypto Markets Explained",level:"BEGINNER",desc:"Learn blockchain basics, digital assets and crypto market structure.",img:"https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",lesson:"What is a cryptocurrency?"},
+ {title:"Risk Management Masterclass",level:"ADVANCED",desc:"Learn position sizing, risk/reward and protecting capital.",img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",lesson:"Understanding risk per trade"},
+ {title:"Building a Trading Plan",level:"INTERMEDIATE",desc:"Create rules for entries, exits, journaling and review.",img:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",lesson:"Writing a trading plan"},
+ {title:"Long-Term Investing Principles",level:"BEGINNER",desc:"Explore diversification, compounding and long-term thinking.",img:"https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&w=800&q=80",lesson:"Investing versus trading"}
+];
+function renderCourses(){
+ const markup=courses.map((c,i)=>`<article class="course"><img src="${c.img}" alt="${c.title}" loading="lazy"><div class="course-body"><span class="pill">${c.level}</span><h3>${c.title}</h3><p>${c.desc}</p><div class="progress"><span style="width:${lessons.includes(c.lesson)?100:0}%"></span></div><div style="display:flex;justify-content:space-between;align-items:center"><small class="muted">${lessons.includes(c.lesson)?"Completed":"Lesson 1 · Self-paced"}</small><button class="primary" style="padding:8px 11px;font-size:12px" onclick="openLesson('${c.lesson.replace(/'/g,"\\'")}','${c.desc.replace(/'/g,"\\'")}')">${lessons.includes(c.lesson)?"Review":"Start course"}</button></div></div></article>`).join("");
+ document.getElementById("courseGrid").innerHTML=markup;
+ document.getElementById("homeCourses").innerHTML=courses.slice(0,3).map((c,i)=>`<article class="course"><img src="${c.img}" alt="${c.title}" loading="lazy"><div class="course-body"><span class="pill">${c.level}</span><h3>${c.title}</h3><p>${c.desc}</p><a class="link" href="#" onclick="showPage('academy');return false">Explore course →</a></div></article>`).join("");
+ document.getElementById("academyProgress").textContent=lessons.length+" lessons completed";
+}
+function showPage(page,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById("page-"+page); if(target)target.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById("sidebar").classList.remove("open");
+ if(page==="studio"){setTimeout(()=>{if(chart)chart.applyOptions({width:document.getElementById("priceChart").clientWidth});if(chart)chart.timeScale().fitContent();resizeDrawingCanvas();},80);}
+ if(page==="portfolio")renderPortfolio();
+}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function toggleTheme(){document.body.classList.toggle("light");if(document.body.classList.contains("light")){document.body.style.setProperty("--bg","#eaf2ff");document.body.style.setProperty("--text","#10223d");document.body.style.setProperty("--panel","#fff");}else{document.body.style.removeProperty("--bg");document.body.style.removeProperty("--text");document.body.style.removeProperty("--panel");}}
+function searchSite(){const q=document.getElementById("globalSearch").value.toLowerCase();if(q.includes("academy")||q.includes("course"))showPage("academy");else if(q.includes("chart")||q.includes("trade"))showPage("studio");else if(q.includes("portfolio"))showPage("portfolio");else if(q.includes("tool")||q.includes("risk"))showPage("tools");else showPage("research")}
+function openAuth(){document.getElementById("authModal").classList.add("show")}
+function closeAuth(){document.getElementById("authModal").classList.remove("show")}
+function toggleAuthMode(){authMode=authMode==="signin"?"signup":"signin";document.getElementById("authTitle").textContent=authMode==="signin"?"Welcome to BlockPulse":"Create your BlockPulse account";document.querySelector("#authModal .primary").textContent=authMode==="signin"?"Sign in":"Create account";document.getElementById("authToggle").textContent=authMode==="signin"?"Create a new account":"Already have an account? Sign in"}
+async function submitAuth(){
+ const email=document.getElementById("authEmail").value.trim(),pass=document.getElementById("authPassword").value;
+ const msg=document.getElementById("authMessage");if(!email||pass.length<6){msg.textContent="Enter a valid email and a password of at least 6 characters.";return}
+ if(!auth){msg.textContent="Firebase is not configured yet. Paste your existing Firebase API key into firebaseConfig in this file.";return}
+ try{if(authMode==="signup")await auth.createUserWithEmailAndPassword(email,pass);else await auth.signInWithEmailAndPassword(email,pass);msg.textContent="Account action successful.";setTimeout(closeAuth,900)}catch(e){msg.textContent=e.message}
+}
+function openLesson(title,body){lessonToComplete=title;document.getElementById("lessonTitle").textContent=title;document.getElementById("lessonBody").textContent=body;document.getElementById("lessonMessage").textContent=lessons.includes(title)?"You have completed this lesson before.":"";document.getElementById("lessonModal").classList.add("show")}
+function closeLesson(){document.getElementById("lessonModal").classList.remove("show")}
+function completeLesson(){if(lessonToComplete&&!lessons.includes(lessonToComplete)){lessons.push(lessonToComplete);localStorage.setItem("bp_lessons",JSON.stringify(lessons));renderCourses()}document.getElementById("lessonMessage").textContent="Progress saved on this device.";}
+
+/* Live prices from Binance public endpoints; no API key required. */
+async function updatePrices(){
+ try{
+  const res=await fetch("https://api.binance.com/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(symbols)));
+  if(!res.ok)throw new Error("Market endpoint unavailable");
+  const data=await res.json();
+  data.forEach(x=>{prices[x.symbol]=Number(x.lastPrice);changes[x.symbol]=Number(x.priceChangePercent)});
+  renderTicker();updateOrderPrice();renderPortfolio();renderWatchlist();
+ }catch(e){document.getElementById("ticker").innerHTML='<div class="ticker-item">Live market data unavailable. Check your connection or try again later.</div>';console.warn(e)}
+}
+function renderTicker(){
+ const html=symbols.map(s=>`<div class="ticker-item"><b>${s.replace("USDT","/USDT")}</b>${fmt(prices[s])} <span class="${changes[s]>=0?"up":"down"}">${changes[s]>=0?"▲":"▼"} ${Math.abs(changes[s]||0).toFixed(2)}%</span></div>`).join("");
+ document.getElementById("ticker").innerHTML=html;document.getElementById("studioTicker").innerHTML=html;
+}
+function renderWatchlist(){document.getElementById("watchlist").innerHTML=symbols.map(s=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1a3455;font-size:12px"><span>${s.replace("USDT","/USDT")}</span><strong>${prices[s]?fmt(prices[s]):"—"}</strong></div>`).join("")}
+function updateOrderPrice(){const p=prices[currentSymbol];document.getElementById("orderPrice").value=p?fmt(p):"Waiting for price…";document.getElementById("chartPrice").textContent=p?fmt(p)+" · 24h "+(changes[currentSymbol]>=0?"+":"")+((changes[currentSymbol]||0).toFixed(2))+"%":"Loading price…";document.getElementById("chartSymbol").textContent=currentSymbol.replace("USDT","/USDT")}
+function saveDemo(){localStorage.setItem("bp_demo_v1",JSON.stringify(demo));}
+function placeDemoOrder(side){
+ const qty=Number(document.getElementById("orderQty").value),price=prices[currentSymbol],total=qty*price,msg=document.getElementById("tradeMessage");
+ if(!price||!Number.isFinite(qty)||qty<=0){msg.textContent="Enter a valid quantity and wait for a live price.";return}
+ const h=demo.holdings[currentSymbol]||{qty:0,cost:0};
+ if(side==="buy"){if(total>demo.cash){msg.textContent="Not enough virtual cash for this order.";return}h.qty+=qty;h.cost+=total;demo.cash-=total}
+ else{if(qty>h.qty){msg.textContent="You do not hold enough of this asset to sell.";return}const avg=h.qty?h.cost/h.qty:price;h.qty-=qty;h.cost-=avg*qty;demo.cash+=total;if(h.qty<1e-10){h.qty=0;h.cost=0}}
+ demo.holdings[currentSymbol]=h;demo.orders.unshift({time:new Date().toLocaleString(),side:side.toUpperCase(),symbol:currentSymbol,qty,price,total});saveDemo();renderOrders();renderPortfolio();document.getElementById("demoBalance").textContent=fmt(demo.cash);msg.textContent=`Demo ${side} order simulated at ${fmt(price)}. No real funds were used.`;
+}
+function renderOrders(){const body=document.getElementById("orderHistory");body.innerHTML=demo.orders.length?demo.orders.slice(0,50).map(o=>`<tr><td>${o.time}</td><td class="${o.side==="BUY"?"up":"down"}">${o.side}</td><td>${o.symbol.replace("USDT","/USDT")}</td><td>${o.qty}</td><td>${fmt(o.price)}</td><td>${fmt(o.total)}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No demo orders yet.</td></tr>'}
+function renderPortfolio(){
+ if(!document.getElementById("portfolioCash"))return;
+ let value=demo.cash, invested=0,count=0,rows="";
+ Object.entries(demo.holdings).forEach(([s,h])=>{if(h.qty>0){const p=prices[s]||h.cost/h.qty,val=h.qty*p,pl=val-h.cost;value+=val;invested+=h.cost;count++;rows+=`<tr><td>${names[s]||s} (${s.replace("USDT","")})</td><td>${h.qty.toFixed(6)}</td><td>${fmt(h.cost/h.qty)}</td><td>${fmt(p)}</td><td>${fmt(val)}</td><td class="${pl>=0?"up":"down"}">${fmt(pl)}</td></tr>`}});
+ document.getElementById("portfolioCash").textContent=fmt(demo.cash);document.getElementById("portfolioHoldings").textContent=count;document.getElementById("portfolioValue").textContent=fmt(value);document.getElementById("portfolioPL").textContent=fmt(value-10000);document.getElementById("demoBalance").textContent=fmt(demo.cash);
+ document.getElementById("holdingsTable").innerHTML=rows||'<tr><td colspan="6" class="empty">Your demo holdings will appear here after a buy order.</td></tr>';
+}
+function resetDemo(){if(!confirm("Reset virtual cash and delete all demo orders and holdings?"))return;demo={cash:10000,holdings:{},orders:[]};saveDemo();renderOrders();renderPortfolio();document.getElementById("tradeMessage").textContent="Demo account reset to $10,000 virtual cash."}
+
+/* Interactive candlestick chart */
+function initChart(){
+ if(!window.LightweightCharts)return;
+ const el=document.getElementById("priceChart");chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:360,layout:{background:{color:"#0a1830"},textColor:"#b6cce8"},grid:{vertLines:{color:"#142b4a"},horzLines:{color:"#142b4a"}},rightPriceScale:{borderColor:"#24466e"},timeScale:{borderColor:"#24466e",timeVisible:true},crosshair:{mode:0}});
+ candleSeries=chart.addCandlestickSeries({upColor:"#13c995",downColor:"#ff526e",borderUpColor:"#13c995",borderDownColor:"#ff526e",wickUpColor:"#13c995",wickDownColor:"#ff526e"});
+ smaSeries=chart.addLineSeries({color:"#f5c451",lineWidth:2,priceLineVisible:false});emaSeries=chart.addLineSeries({color:"#45a8ff",lineWidth:2,priceLineVisible:false});
+ new ResizeObserver(()=>{chart.applyOptions({width:el.clientWidth});resizeDrawingCanvas()}).observe(el);
+ setupDrawingCanvas();loadCandles();
+}
+async function loadCandles(){
+ try{
+  const url=`https://api.binance.com/api/v3/klines?symbol=${currentSymbol}&interval=${currentInterval}&limit=150`;
+  const res=await fetch(url);if(!res.ok)throw new Error("Could not load chart data");const rows=await res.json();
+  candleData=rows.map(r=>({time:Math.floor(r[0]/1000),open:+r[1],high:+r[2],low:+r[3],close:+r[4]}));
+  candleSeries.setData(candleData);chart.timeScale().fitContent();updateIndicators();updateOrderPrice();
+ }catch(e){console.warn(e)}
+}
+function changeSymbol(){currentSymbol=document.getElementById("symbolSelect").value;loadCandles();updateOrderPrice()}
+function setIntervalValue(v,btn){currentInterval=v;document.querySelectorAll("#page-studio .chart-toolbar:first-of-type button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");loadCandles()}
+function sma(values,period){return values.map((v,i)=>i<period-1?null:values.slice(i-period+1,i+1).reduce((a,b)=>a+b,0)/period)}
+function ema(values,period){let out=[],k=2/(period+1),prev=values[0];values.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(i<period-1?null:prev)});return out}
+function updateIndicators(){const vals=candleData.map(c=>c.close);if(showSMA)smaSeries.setData(candleData.map((c,i)=>({time:c.time,value:sma(vals,20)[i]})).filter(x=>x.value!==null));else smaSeries.setData([]);if(showEMA)emaSeries.setData(candleData.map((c,i)=>({time:c.time,value:ema(vals,50)[i]})).filter(x=>x.value!==null));else emaSeries.setData([])}
+function toggleSMA(btn){showSMA=!showSMA;btn.classList.toggle("active",showSMA);updateIndicators()}
+function toggleEMA(btn){showEMA=!showEMA;btn.classList.toggle("active",showEMA);updateIndicators()}
+function setDrawTool(tool,btn){drawTool=tool;document.querySelectorAll("[data-tool]").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");document.getElementById("drawingCanvas").style.pointerEvents=tool==="none"?"none":"auto";document.getElementById("drawingCanvas").style.cursor=tool==="none"?"default":"crosshair"}
+function setupDrawingCanvas(){const c=document.getElementById("drawingCanvas");c.addEventListener("pointerdown",e=>{if(drawTool==="none")return;const r=c.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};if(drawTool==="text"){const t=prompt("Enter chart note:");if(t){drawings.push({type:"text",x:p.x,y:p.y,text:t});paintDrawings()}return}drawingStart=p;c.setPointerCapture(e.pointerId)});c.addEventListener("pointerup",e=>{if(!drawingStart)return;const r=c.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};drawings.push({type:drawTool,x:drawingStart.x,y:drawingStart.y,x2:p.x,y2:p.y});drawingStart=null;paintDrawings()})}
+function resizeDrawingCanvas(){const c=document.getElementById("drawingCanvas");if(!c)return;const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const ctx=c.getContext("2d");ctx.setTransform(d,0,0,d,0,0);paintDrawings()}
+function paintDrawings(){const c=document.getElementById("drawingCanvas"),ctx=c.getContext("2d"),d=window.devicePixelRatio||1;ctx.clearRect(0,0,c.width,c.height);ctx.setTransform(d,0,0,d,0,0);ctx.strokeStyle="#ffd166";ctx.fillStyle="#ffd166";ctx.lineWidth=2;drawings.forEach(o=>{if(o.type==="line"||o.type==="hline"){ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.type==="hline"?c.clientWidth:o.x2,o.type==="hline"?o.y:o.y2);ctx.stroke()}else if(o.type==="rect"){ctx.strokeRect(o.x,o.y,o.x2-o.x,o.y2-o.y)}else if(o.type==="text"){ctx.font="14px DM Sans";ctx.fillText(o.text,o.x,o.y)}})}
+function undoDrawing(){drawings.pop();paintDrawings()}function clearDrawings(){drawings=[];paintDrawings()}
+
+function calculatePosition(){const b=+document.getElementById("calcBalance").value,r=+document.getElementById("calcRisk").value,e=+document.getElementById("calcEntry").value,s=+document.getElementById("calcStop").value;const risk=b*r/100,dist=Math.abs(e-s);document.getElementById("positionResult").textContent=dist>0&&b>0&&r>0?`Risk budget: ${fmt(risk)} · Estimated position size: ${(risk/dist).toFixed(6)} units. This is an educational estimate before fees, slippage or leverage.`:"Enter positive values and ensure entry and stop prices differ."}
+function calculatePL(){const e=+document.getElementById("plEntry").value,x=+document.getElementById("plExit").value,q=+document.getElementById("plQty").value;const v=(x-e)*q;document.getElementById("plResult").textContent=`Estimated P/L: ${fmt(v)} (${e>0?((x-e)/e*100).toFixed(2):"0.00"}%). Excludes fees and slippage.`}
+const glossary={candlestick:"A candlestick shows an asset's open, high, low and close price during a selected period.",liquidity:"Liquidity describes how easily an asset can be bought or sold without greatly moving its price.",volatility:"Volatility measures how widely and quickly an asset's price changes.",spread:"The spread is the difference between the bid price and the ask price.",stoploss:"A stop-loss is an order or plan intended to limit a loss if price moves against a position.",leverage:"Leverage uses borrowed exposure and magnifies both gains and losses. It can increase liquidation risk.",riskreward:"Risk/reward compares the amount you could lose with the potential gain in a trade."};
+function showGlossary(){document.getElementById("glossaryText").textContent=glossary[document.getElementById("glossarySelect").value]}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCourses();renderOrders();renderPortfolio();updatePrices();setInterval(updatePrices,15000);setInterval(()=>{if(chart&&document.getElementById("page-studio").classList.contains("active"))loadCandles()},60000);
+initChart();showGlossary();
+</script>
+</body>
+</html>
